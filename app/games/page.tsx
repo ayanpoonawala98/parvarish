@@ -22,10 +22,10 @@ export default function GamesPage() {
       </section>
 
       <div className="card" style={{ background: 'var(--green-soft)', borderColor: 'transparent' }}>
-        <h2 style={{ fontSize: '1.1rem' }}>Seven of these are playable right now</h2>
+        <h2 style={{ fontSize: '1.1rem' }}>Sixteen are playable right now</h2>
         <p className="mb0">
-          Memory pairs, colour hunt, counting, shapes, comparing, sequencing and first sounds, each with
-          one skill, no timer and nothing leaving the device.{' '}
+          Matching, colour sorting, counting, patterns, words, a robot you program with arrows and more,
+          each with one skill, no timer, a calm switch and nothing leaving the device.{' '}
           <Link href="/play/">Play them here</Link>.
         </p>
       </div>
@@ -36,9 +36,9 @@ export default function GamesPage() {
         <h2>By age</h2>
         <div className="chip-row no-print">
           {bands.map((b) => (
-            <a key={b.id} className="chip" href={`/ages/${b.id}/`}>
+            <Link key={b.id} className="chip" href={`/ages/${b.id}/`}>
               {b.label}
-            </a>
+            </Link>
           ))}
         </div>
       </section>

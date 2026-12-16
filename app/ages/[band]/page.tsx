@@ -10,7 +10,7 @@ import { questionsForBand } from '../../../content/questions';
 import { screenTimeLimits } from '../../../content/screenTime';
 import { mindForBand, domainLabels } from '../../../content/mind';
 import { stepsForBand } from '../../../content/learningPath';
-import { playableGames } from '../../../content/playable';
+import { playGames } from '../../../content/playGames';
 import { SourceRefs } from '../../../components/SourceRefs';
 import { SearchPanel } from '../../../components/SearchPanel';
 
@@ -34,7 +34,7 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
   const guide = reading.find((r) => r.bandId === b.id)!;
   const activities = learningByBand(b.id);
   const physical = gamesByBand(b.id);
-  const playable = playableGames.filter((g) => g.band === b.id);
+  const playable = playGames.filter((g) => g.bands.includes(b.id));
   const skills = stepsForBand(b.id);
   const products = productsByBand(b.id);
   const milestones = milestonesByBand(b.id);
@@ -153,7 +153,7 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
         <div className="grid two">
           {playable.map((g) => (
             <Link key={g.id} href={`/play/${g.id}/`} className="card card-link">
-              <span className="tag green">Playable now · {g.ages}</span>
+              <span className="tag green">Playable now · {g.minutes}</span>
               <h3 style={{ marginTop: '0.5rem' }}>{g.title}</h3>
               <p className="small muted mb0">{g.develops}</p>
             </Link>

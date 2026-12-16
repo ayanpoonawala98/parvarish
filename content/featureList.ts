@@ -3,7 +3,7 @@
 // AI box, which needs their own key, and it says so.
 
 import { bands } from './bands';
-import { playableGames } from './playable';
+import { playGames } from './playGames';
 import { concerns } from './questions';
 
 export interface FeatureItem {
@@ -105,10 +105,10 @@ const bandItems: Omit<FeatureItem, 'n'>[] = bands.flatMap((b) =>
   })),
 );
 
-const gameItems: Omit<FeatureItem, 'n'>[] = playableGames.map((g) => ({
+const gameItems: Omit<FeatureItem, 'n'>[] = playGames.map((g) => ({
   group: 'Playable games',
-  name: g.title,
-  note: `${g.ages}. ${g.develops}`,
+  name: `${g.title} (${g.titleHi})`,
+  note: `${g.bands.join(', ')}. ${g.develops}`,
   href: `/play/${g.id}/`,
 }));
 

@@ -5,7 +5,7 @@
 import { allQuestions } from './questions';
 import { mindStages, domainLabels } from './mind';
 import { skillSteps } from './learningPath';
-import { playableGames } from './playable';
+import { playGames } from './playGames';
 import { bands } from './bands';
 
 export interface Doc {
@@ -61,11 +61,11 @@ export const corpusDocs: Doc[] = [
     href: '/learn/',
     sources: s.sources,
   })),
-  ...playableGames.map<Doc>((g) => ({
+  ...playGames.map<Doc>((g) => ({
     id: `g:${g.id}`,
     kind: 'game',
-    title: `${g.title} (playable game, ${g.ages})`,
-    text: `${g.develops} ${g.howTo.join(' ')}`,
+    title: `${g.title} (playable game, ${g.bands.join(', ')})`,
+    text: `${g.develops} ${g.howToPlay.join(' ')}`,
     href: `/play/${g.id}/`,
     sources: g.sources,
   })),
