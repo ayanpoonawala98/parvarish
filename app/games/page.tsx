@@ -35,7 +35,9 @@ export default function GamesPage() {
             <div className="grid two">
               {list.map((g) => (
                 <div className="card" key={g.id}>
-                  <h3>{g.title}</h3>
+                  <h3>
+                    <Link href={`/games/${g.id}/`}>{g.title}</Link>
+                  </h3>
                   <p className="small muted">
                     {g.minutes} · develops: {g.domains.join(', ')}
                   </p>
@@ -49,6 +51,9 @@ export default function GamesPage() {
                   </ol>
                   <p className="small">
                     <strong>What it develops:</strong> {g.develops}
+                  </p>
+                  <p className="small" style={{ marginTop: '0.6rem' }}>
+                    <Link href={`/games/${g.id}/`}>Open the full activity</Link>
                   </p>
                   {g.safety && (
                     <p className="small mb0">
