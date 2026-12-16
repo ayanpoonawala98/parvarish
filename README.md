@@ -5,12 +5,12 @@ A question-first parenting guide for children from 0 months to 10 years, built f
 Ask a question, get a short answer, and see the source it came from. No ads, no affiliate links, no
 paid API, no accounts, nothing stored on a server.
 
-**Live site:** https://ayanpoonawala98.github.io/parvarish/
+**Live site:** https://ayanpoonawala98.github.io/parvarish/ (284 pages, static export)
 
 ## What is in here
 
 - **Six age bands:** 0-12 months, 1-2, 2-4, 4-6, 6-8 and 8-10 years.
-- **~180 answers** to the questions parents actually ask, each with a citation, and a "get help now"
+- **229 answers** to the questions parents actually ask, each with a citation, and a "get help now"
   block on the topics where delay is dangerous.
 - **Reading guidance** per band: when to start, how long, how to do it, what to read, what to avoid.
 - **Learning expectations** per band, each with an honest reality check about the normal spread.
