@@ -695,3 +695,10 @@ details.judgement summary {
   font-weight: 500;
 }
 details > summary > h2 { display: inline-block; }
+
+/* Accent is reserved: inside cards, action links read as ink with a quiet rule. */
+.card a:not(.btn):not(.chip):not(.tag):not(.card-link):not(.source-title):not(.row-link),
+.card a:not(.btn):not(.chip):not(.tag):not(.card-link):not(.source-title):not(.row-link):visited {
+  color: var(--ink-2);
+  text-decoration-color: var(--muted);
+}
