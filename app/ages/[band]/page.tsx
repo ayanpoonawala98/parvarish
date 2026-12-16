@@ -12,6 +12,7 @@ import { mindForBand, domainLabels } from '../../../content/mind';
 import { stepsForBand } from '../../../content/learningPath';
 import { playGames } from '../../../content/playGames';
 import { SourceRefs } from '../../../components/SourceRefs';
+import { bandDevelopment, dailyInputs, inputKeys, inputLabels } from '../../../content/mindPack';
 import { SearchPanel } from '../../../components/SearchPanel';
 
 export function generateStaticParams() {
@@ -31,6 +32,8 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
   if (!b) notFound();
 
   const stage = mindForBand(b.id);
+  const dev = bandDevelopment[b.id];
+  const inputs = dailyInputs[b.id];
   const guide = reading.find((r) => r.bandId === b.id)!;
   const activities = learningByBand(b.id);
   const physical = gamesByBand(b.id);
@@ -86,6 +89,87 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
           </ul>
         </section>
       )}
+
+      {/* The development pack: what is forming, what matters most, and the daily inputs */}
+      {dev ? (
+        <>
+          <section className="mt3">
+            <div className="shelf-head">
+              <h2>What is forming</h2>
+              <Link className="shelf-all" href="/mind/">
+                Every stage
+              </Link>
+            </div>
+            <p className="small muted">{dev.headline}</p>
+            <ul className="tick">
+              {dev.forming.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt3">
+            <h2>Three things that matter most</h2>
+            <div className="grid two">
+              {dev.topThree.map((t) => (
+                <div className="card" key={t.title}>
+                  <strong>{t.title}</strong>
+                  <p className="small muted mb0">{t.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt3">
+            <h2>What good progress looks like</h2>
+            <p className="small muted">Patterns, not a checklist. Children reach these in their own order.</p>
+            <ul className="tick">
+              {dev.goodProgress.map((g) => (
+                <li key={g}>{g}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="mt3">
+            <h2>Not worth worrying about</h2>
+            <ul className="clean">
+              {dev.notWorthWorrying.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </section>
+
+          {inputs ? (
+            <section className="mt3">
+              <h2>Seven daily inputs</h2>
+              <p className="small muted">
+                What to do today, and why it matters at this age. Each one cites its guidance.
+              </p>
+              <div className="grid two">
+                {inputKeys.map((k) => {
+                  const input = inputs[k];
+                  if (!input) return null;
+                  return (
+                    <div className="card" key={k}>
+                      <div className="section-label">{inputLabels[k]}</div>
+                      <strong>{input.title}</strong>
+                      <ul className="clean small">
+                        {input.today.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                      <p className="small muted mb0">{input.why}</p>
+                      <SourceRefs ids={input.sources} heading="Sources for this" />
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ) : null}
+
+          <SourceRefs ids={dev.sources} heading="Sources for this stage" />
+        </>
+      ) : null}
 
       {/* Track 1: development and mind */}
       {stage && (

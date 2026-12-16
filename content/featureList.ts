@@ -5,6 +5,7 @@
 import { bands } from './bands';
 import { playGames } from './playGames';
 import { concerns } from './questions';
+import { mindTopics, evidenceGaps } from './mindPack';
 
 export interface FeatureItem {
   n: number;
@@ -81,6 +82,12 @@ const hand: Omit<FeatureItem, 'n'>[] = [
   { group: 'Reference', name: 'Emergency block on every page', note: 'Call 112, and the signs that mean go now.', href: '/' },
   { group: 'Reference', name: 'No clinical review claimed', note: 'No doctor\'s name, no review date, no "reviewed by paediatricians". Ever.', href: '/about/' },
 
+  { group: 'Development and mind', name: 'What is forming, block on every age page', note: 'The development work of the band, in plain language, with sources.', href: '/ages/2-4y/' },
+  { group: 'Development and mind', name: 'Three things that matter most, per band', note: 'The two or three inputs that carry the most weight at that age.', href: '/ages/4-6y/' },
+  { group: 'Development and mind', name: 'What good progress looks like', note: 'Written as patterns, never as a scored checklist.', href: '/ages/6-8y/' },
+  { group: 'Development and mind', name: 'Not worth worrying about', note: 'The normal variations that are not a problem.', href: '/ages/0-12m/' },
+  { group: 'Development and mind', name: 'Seven daily inputs per band', note: 'Sleep, play, talk, movement, screens, food and calming together: what to do today and why.', href: '/ages/1-2y/' },
+  { group: 'Reference', name: 'Sold but not supported, with verdicts', note: 'Sixteen things marketed for a child\'s mind, each with the evidence and what to do instead.', href: '/evidence/' },
   { group: 'Access', name: 'Works without JavaScript for reading', note: 'Every page is static HTML; the tools are the only parts that need a browser.', href: '/' },
   { group: 'Access', name: 'No account, ever', note: 'Nothing on this site asks for an email address or a password.', href: '/tools/' },
   { group: 'Access', name: 'No tracking, no analytics, no ads', note: 'There is no script on the site that reports anything about you.', href: '/about/' },
@@ -119,7 +126,14 @@ const concernItems: Omit<FeatureItem, 'n'>[] = concerns.map((c) => ({
   href: '/questions/',
 }));
 
-const all = [...hand, ...bandItems, ...gameItems, ...concernItems];
+const topicItems: Omit<FeatureItem, 'n'>[] = mindTopics.map((t) => ({
+  group: 'Mind, one capacity at a time',
+  name: t.title,
+  note: `${t.short} What helps, what does not, and where the evidence is thin.`,
+  href: `/mind/${t.id}/`,
+}));
+
+const all = [...hand, ...bandItems, ...gameItems, ...concernItems, ...topicItems];
 
 export const featureList: FeatureItem[] = all.map((f, i) => ({ ...f, n: i + 1 }));
 

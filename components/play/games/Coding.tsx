@@ -59,6 +59,8 @@ export function CodeSteps() {
         setRunning(false);
         if (key(current[0], current[1]) !== goalKey) {
           sfx.retry();
+          setBump(true);
+          window.setTimeout(() => setBump(false), 420);
           show('retry', 'Abhi bhi goal tak nahi pahuncha. Ek step badlo.');
         }
         return;

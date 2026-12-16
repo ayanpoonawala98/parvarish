@@ -25,29 +25,22 @@ export default async function PlayGamePage({ params }: { params: Promise<{ id: s
 
   return (
     <div className="wrap">
-      <p className="small no-print" style={{ paddingTop: '1rem' }}>
-        <Link href="/play/">← All games</Link>
-      </p>
-      <div className="chip-row">
-        {game.bands.map((b) => (
-          <Link key={b} className="chip" href={`/ages/${b}/`}>
-            {bands.find((x) => x.id === b)?.label ?? b}
-          </Link>
-        ))}
-        <span className="chip">{game.minutes}</span>
-      </div>
-      <h1 style={{ marginTop: '0.8rem' }}>
-        {game.titleHi} <span className="muted">/ {game.title}</span>
-      </h1>
-      <p className="lead" style={{ maxWidth: '40rem' }}>
-        {game.develops}
-      </p>
+      <header className="play-game-head">
+        <h1>
+          {game.titleHi} <span className="muted">/ {game.title}</span>
+        </h1>
+        <p className="small muted">
+          {game.bands.map((b) => bands.find((x) => x.id === b)?.label ?? b).join(' · ')} · {game.minutes}
+        </p>
+      </header>
 
       <GameFrame game={game}>
         <GameSwitch id={game.id} />
       </GameFrame>
 
       <p className="small muted mt2" style={{ maxWidth: '40rem' }}>
+        <strong>What this develops:</strong> {game.develops}{' '}
+
         Nothing on this page is saved and nothing is sent anywhere. Leaving the game, or the tab, ends
         it. A parent can turn sound on at the top; it is off until then.
       </p>

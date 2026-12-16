@@ -127,3 +127,59 @@ export interface Feature {
   status: 'built' | 'planned' | 'rejected';
   note: string;
 }
+
+/* ---------- mind and development pack ---------- */
+
+export interface BandDevelopment {
+  id: BandId;
+  label: string;
+  short: string;
+  headline: string;
+  forming: string[];
+  topThree: { title: string; text: string }[];
+  goodProgress: string[];
+  notWorthWorrying: string[];
+  sources: string[];
+}
+
+export type InputKey =
+  | 'sleep'
+  | 'play'
+  | 'talk'
+  | 'movement'
+  | 'screens'
+  | 'nutrition'
+  | 'coregulation';
+
+export interface DailyInput {
+  title: string;
+  today: string[];
+  why: string;
+  sources: string[];
+}
+
+export interface MindTopic {
+  id: string;
+  title: string;
+  short: string;
+  whatItIs: string;
+  howItDevelops: string[];
+  whatHelps: string[];
+  whatDoesNot: string[];
+  whatToIgnore: string[];
+  evidenceNote?: string;
+  bands: BandId[];
+  sources: string[];
+}
+
+export interface EvidenceGap {
+  id: string;
+  claim: string;
+  verdict: 'not-supported' | 'overstated' | 'mixed';
+  siteLine: string;
+  whatEvidenceSays: string;
+  instead: string;
+  soldAs: string;
+  bands: BandId[];
+  sources: string[];
+}

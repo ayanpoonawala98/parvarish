@@ -23,7 +23,9 @@ export interface Source {
   usedFor: string[];
 }
 
-export const sources: Source[] = [
+import { packSources } from './sourcesPack';
+
+export const baseSources: Source[] = [
   {
     id: 'cdc-milestones',
     org: 'US Centers for Disease Control and Prevention (CDC), Learn the Signs. Act Early.',
@@ -552,6 +554,11 @@ export const sources: Source[] = [
     covers: 'An Indian parenting service selling classes and bonding activities for parents, rather than reference content.',
     usedFor: ['Competitive study'],
   },
+];
+
+export const sources: Source[] = [
+  ...baseSources,
+  ...(packSources as unknown as Source[]).filter((p) => !baseSources.some((b) => b.id === p.id)),
 ];
 
 export const sourceById = (id: string) => sources.find((s) => s.id === id);

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { mindStages, domainLabels } from '../../content/mind';
 import { bands } from '../../content/bands';
 import { SourceRefs } from '../../components/SourceRefs';
+import { mindTopics, evidenceGaps } from '../../content/mindPack';
 
 export const metadata = {
   title: 'The development path: what is forming, by age',
@@ -79,7 +80,7 @@ export default function MindPage() {
             home. They sit on each <Link href="/ages/0-12m/">age page</Link>.
           </li>
           <li>
-            <strong>Games</strong> are things the child plays: <Link href="/play/">seven playable now</Link>{' '}
+            <strong>Games</strong> are things the child plays: <Link href="/play/">sixteen playable now</Link>{' '}
             from age 2, and 34 physical games with rules.
           </li>
           <li>
@@ -87,6 +88,31 @@ export default function MindPage() {
             <Link href="/learn/">see the tracks</Link>.
           </li>
         </ul>
+      </section>
+
+
+      <section className="mt3">
+        <div className="shelf-head">
+          <h2>One capacity at a time</h2>
+          <Link className="shelf-all" href="/evidence/">
+            Sold but not supported
+          </Link>
+        </div>
+        <p className="small muted">
+          Eight parts of the mind, each with what helps, what does not, and where the evidence is thin.
+        </p>
+        <div className="grid two">
+          {mindTopics.map((t) => (
+            <Link key={t.id} href={`/mind/${t.id}/`} className="card card-link">
+              <h3>{t.title}</h3>
+              <p className="small muted mb0">{t.short}</p>
+            </Link>
+          ))}
+        </div>
+        <p className="small muted">
+          {evidenceGaps.length} things parents are sold for a child&apos;s mind that the evidence does not
+          support: <Link href="/evidence/">read the list with verdicts</Link>.
+        </p>
       </section>
 
       <SourceRefs ids={['unicef-india-ecd', 'nurturing-care', 'harvard-serve-return', 'cdc-milestones', 'aap-literacy', 'nipun-bharat']} />

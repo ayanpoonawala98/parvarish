@@ -4,22 +4,27 @@ import Link from 'next/link';
 import { SiteNav } from '../components/SiteNav';
 import { Pwa } from '../components/Pwa';
 
+// Every static asset path needs the base path, or the manifest and icons 404
+// on GitHub Pages and the install prompt never works.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://ayanpoonawala98.github.io'),
   title: {
     default: 'Parvarish: answers for parents of children 0 to 10',
     template: '%s | Parvarish',
   },
   description:
     'Short, cited answers for parents of children from 0 months to 10 years. Reading, learning, games, products and safety, built on WHO, CDC, NHS, UNICEF and Indian Academy of Pediatrics guidance.',
-  icons: { icon: '/icon.svg', apple: '/icon.svg' },
-  manifest: '/manifest.webmanifest',
+  icons: { icon: `${basePath}/icon.svg`, apple: `${basePath}/icon.svg` },
+  manifest: `${basePath}/manifest.webmanifest`,
   openGraph: {
     title: 'Parvarish: answers for parents of children 0 to 10',
     description: 'Short, cited answers for Indian parents, from 0 months to 10 years.',
     type: 'website',
-    images: ['/og.png'],
+    images: [`${basePath}/og.png`],
   },
-  twitter: { card: 'summary_large_image', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', images: [`${basePath}/og.png`] },
 };
 
 export const viewport: Viewport = {
