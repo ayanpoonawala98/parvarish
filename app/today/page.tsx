@@ -1,4 +1,5 @@
 import { TodayPanel } from '../../components/TodayPanel';
+import { PlanToday } from '../../components/PlanToday';
 import { SourceRefs } from '../../components/SourceRefs';
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function TodayPage() {
       </section>
 
       <TodayPanel />
+      <PlanToday />
 
       <SourceRefs ids={['cdc-milestones', 'aap-literacy', 'iap-toys', 'who-2020-activity']} />
     </div>

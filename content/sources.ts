@@ -24,6 +24,7 @@ export interface Source {
 }
 
 import { packSources } from './sourcesPack';
+import { learningSources } from './sourcesLearning';
 
 export const baseSources: Source[] = [
   {
@@ -559,6 +560,7 @@ export const baseSources: Source[] = [
 export const sources: Source[] = [
   ...baseSources,
   ...(packSources as unknown as Source[]).filter((p) => !baseSources.some((b) => b.id === p.id)),
+  ...(learningSources as unknown as Source[]).filter((p) => !baseSources.some((b) => b.id === p.id)),
 ];
 
 export const sourceById = (id: string) => sources.find((s) => s.id === id);
