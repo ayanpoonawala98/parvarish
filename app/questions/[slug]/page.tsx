@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { allQuestions, relatedTo, questionBySlug, concerns } from '../../../content/questions';
 import { bands } from '../../../content/bands';
 import { SourceRefs } from '../../../components/SourceRefs';
+import { SaveButton } from '../../../components/SaveButton';
 
 export function generateStaticParams() {
   return allQuestions.map((q) => ({ slug: q.slug }));
@@ -39,6 +40,9 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
             ))}
           </div>
           <h1>{q.question}</h1>
+          <div style={{ marginBottom: '0.6rem' }}>
+            <SaveButton slug={q.slug} />
+          </div>
         </div>
 
         {/* Urgency first, when it applies. This block is never below the fold. */}

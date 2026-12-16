@@ -247,6 +247,11 @@ th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color
 .site-foot a { color: var(--ink-2); }
 .foot-grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 
+html[data-textsize='large'] body { font-size: 19px; }
+html[data-textsize='xlarge'] body { font-size: 21px; }
+html[data-textsize='large'] .short-answer { font-size: 1.22rem; }
+html[data-textsize='xlarge'] .short-answer { font-size: 1.3rem; }
+
 /* Utilities */
 .stack > * + * { margin-top: 0.75rem; }
 .mt2 { margin-top: 2rem; }

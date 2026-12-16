@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
+import { TextSizeToggle } from '../components/TextSizeToggle';
 
 export const metadata: Metadata = {
   title: {
@@ -18,12 +19,15 @@ export const metadata: Metadata = {
 };
 
 const nav = [
+  { href: '/today/', label: 'Today' },
   { href: '/ages/0-12m/', label: 'Ages' },
   { href: '/questions/', label: 'Questions' },
   { href: '/milestones/', label: 'Milestones' },
   { href: '/games/', label: 'Games' },
   { href: '/products/', label: 'Products' },
   { href: '/languages/', label: 'Languages' },
+  { href: '/home-safety/', label: 'Safety' },
+  { href: '/saved/', label: 'Saved' },
   { href: '/sources/', label: 'Sources' },
 ];
 
@@ -46,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </Link>
               ))}
             </nav>
+            <TextSizeToggle />
           </div>
         </header>
         <main id="main">{children}</main>
