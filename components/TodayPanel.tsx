@@ -119,7 +119,6 @@ export function TodayPanel() {
 
       <p className="muted">
         Three things for today, picked from everything written for {bands.find((b) => b.id === band)?.label}.
-        The list changes each day and stays the same all day.
       </p>
 
       <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>

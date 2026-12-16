@@ -26,13 +26,16 @@ export default function PlayPage() {
         </p>
       </section>
 
-      <div className="judgement">
+      <details className="judgement policy-open">
+        <summary className="section-label" style={{ cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center' }}>
+          Why there are no screen games before 2
+        </summary>
         <strong>No screen games before 2.</strong> WHO does not recommend sedentary screen time for
         1 year olds, and for 2 year olds at most an hour a day, less is better. The AAP says the same:
         before 18 to 24 months, screens are for video calls with family, not for games. For 0 to 2 the
         play that matters is in your hands, and{' '}
         <Link href="/games/">the physical games list</Link> has plenty of it.
-      </div>
+      </details>
 
       {withGames.map(({ band, list }) => (
         <section key={band.id} className="mt3">
@@ -50,7 +53,7 @@ export default function PlayPage() {
                 </h3>
                 <p className="small muted mb0">{game.develops}</p>
                 <p className="small" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
-                  <Link href={`/play/${game.id}/`}>Khelo →</Link>
+                  <Link className="row-link" href={`/play/${game.id}/`}>Khelo →</Link>
                 </p>
               </div>
             ))}

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { mindTopics, mindTopicById } from '../../../content/mindPack';
+import { mindTopics, mindTopicById, bandDevelopment } from '../../../content/mindPack';
 import { SourceRefs } from '../../../components/SourceRefs';
 
 export function generateStaticParams() {
@@ -21,6 +21,12 @@ export default async function MindTopicPage({ params }: { params: Promise<{ topi
   const t = mindTopicById(topic);
   if (!t) notFound();
 
+  // Object first: the thing a parent can do this month, then the prose.
+  const firstBand = t.bands[0];
+  const dev = firstBand ? bandDevelopment[firstBand] : undefined;
+  const three = dev ? dev.topThree.slice(0, 3) : [];
+  const bandLabel = dev ? dev.label : firstBand ?? '';
+
   return (
     <div className="wrap">
       <nav className="chip-row no-print" style={{ paddingTop: '1.1rem' }} aria-label="Mind topics">
@@ -34,7 +40,27 @@ export default async function MindTopicPage({ params }: { params: Promise<{ topi
         <p className="lead">{t.short}</p>
       </section>
 
-      <p>{t.whatItIs}</p>
+      {three.length ? (
+        <section className="mt2">
+          <div className="section-label">This month, with a {bandLabel.toLowerCase()} child</div>
+          <div className="grid two">
+            {three.map((item) => (
+              <div className="card" key={item.title}>
+                <strong>{item.title}</strong>
+                <p className="small muted mb0">{item.text}</p>
+              </div>
+            ))}
+          </div>
+          {firstBand ? (
+            <p className="small muted">
+              The full stage, with the daily inputs and the red flags, is on the{' '}
+              <Link href={`/ages/${firstBand}/`}>{bandLabel} page</Link>.
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+
+      <p className="mt2">{t.whatItIs}</p>
 
       <section className="mt3">
         <h2>How it develops</h2>

@@ -12,7 +12,14 @@ export function UrgencyBlock({
   skinNote?: boolean;
 }) {
   // The rule line already says the headline sign. Never print it twice.
-  const list = signs.filter((s) => s.trim().toLowerCase() !== rule.trim().toLowerCase());
+  const ruleText = rule.trim().toLowerCase().replace(/\.$/, '');
+  const list = signs.filter((s) => {
+    const line = s.trim().toLowerCase();
+    if (line === ruleText) return false;
+    // The bullet often restates the rule and then adds the rest of the signs.
+    if (ruleText.length > 18 && line.startsWith(ruleText)) return false;
+    return true;
+  });
 
   return (
     <section className="urgent" aria-label="Get help now">
