@@ -5,7 +5,7 @@ import { SourceRefs } from '../../components/SourceRefs';
 export const metadata = {
   title: 'Playable games for children 2 to 6',
   description:
-    'Seven small games you can play right here: memory pairs, colour hunt, counting, shapes, comparing, sequencing and first sounds. No timer, no ads, no accounts, nothing leaves the device.',
+    'Twelve small games you can play right here: memory pairs, colour hunt, counting, shapes, comparing, sequencing and first sounds. No timer, no ads, no accounts, nothing leaves the device.',
 };
 
 export default function PlayHub() {
@@ -15,22 +15,10 @@ export default function PlayHub() {
         <span className="kicker">Playable now</span>
         <h1>Games you can play right here</h1>
         <p className="lead">
-          Seven small games, one skill each. No timer, no score to chase, no ads, no account, and nothing
+          Twelve small games, one skill each. No timer, no score to chase, no ads, no account, and nothing
           leaves this device.
         </p>
       </section>
-
-      <div className="card" style={{ borderColor: 'var(--accent)', background: 'var(--accent-soft)' }}>
-        <h2 style={{ fontSize: '1.1rem' }}>Why there are no games for under 2</h2>
-        <p className="mb0">
-          The guidance this site cites does not support screens for babies. WHO recommends no sedentary
-          screen time for 1-year-olds, and the Indian Academy of Pediatrics recommends no screen exposure
-          of any type below 2 years. So for 0 to 2 the games stay parent-led physical play: peekaboo,
-          songs with actions, a texture basket. Those are on the{' '}
-          <Link href="/ages/0-12m/">0 to 12 month</Link> and <Link href="/ages/1-2y/">1 to 2 year</Link>{' '}
-          pages, with steps and what each one develops. Playable screen games start at 2.
-        </p>
-      </div>
 
       <section className="mt3">
         <div className="grid two">
@@ -46,6 +34,19 @@ export default function PlayHub() {
           ))}
         </div>
       </section>
+
+      <div className="card">
+        <h2 style={{ fontSize: '1.1rem' }}>Why there are no games for under 2</h2>
+        <p className="mb0">
+          The guidance this site cites does not support screens for babies. WHO recommends no sedentary
+          screen time for 1-year-olds, and the Indian Academy of Pediatrics recommends no screen exposure
+          of any type below 2 years. So for 0 to 2 the games stay parent-led physical play: peekaboo,
+          songs with actions, a texture basket. Those are on the{' '}
+          <Link href="/ages/0-12m/">0 to 12 month</Link> and <Link href="/ages/1-2y/">1 to 2 year</Link>{' '}
+          pages, with steps and what each one develops. Playable screen games start at 2.
+        </p>
+      </div>
+
 
       <section className="mt3">
         <h2>How the games are built</h2>

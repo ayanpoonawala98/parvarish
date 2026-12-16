@@ -226,20 +226,6 @@ export function AiBox() {
         placeholder="e.g. my 3 year old still wakes at night, is that normal?"
         style={{ width: '100%', resize: 'vertical' }}
       />
-      <div className="chip-row" style={{ marginTop: '0.6rem' }}>
-        <button className="btn" type="button" onClick={ask} disabled={busy || !question.trim()}>
-          {busy ? 'Thinking…' : 'Ask'}
-        </button>
-        <button className="btn ghost" type="button" onClick={() => setShowSettings((s) => !s)}>
-          {configured ? 'AI settings' : 'Add your key'}
-        </button>
-        {configured ? (
-          <button className="btn ghost" type="button" onClick={removeKey}>
-            Remove key
-          </button>
-        ) : null}
-      </div>
-
       {!ready ? null : !configured ? (
         <p className="small" style={{ marginBottom: 0 }}>
           <strong>Not live until you add your own key.</strong> This site has no server and no key of its
@@ -256,6 +242,20 @@ export function AiBox() {
           visit, {Math.max(0, DAILY_MAX - dayCount)} today.
         </p>
       )}
+
+      <div className="chip-row" style={{ marginTop: '0.6rem' }}>
+        <button className="btn" type="button" onClick={ask} disabled={busy || !question.trim()}>
+          {busy ? 'Thinking…' : 'Ask'}
+        </button>
+        <button className="btn ghost" type="button" onClick={() => setShowSettings((s) => !s)}>
+          {configured ? 'AI settings' : 'Add your key'}
+        </button>
+        {configured ? (
+          <button className="btn ghost" type="button" onClick={removeKey}>
+            Remove key
+          </button>
+        ) : null}
+      </div>
 
       {showSettings ? (
         <div className="stack" style={{ marginTop: '0.8rem' }}>

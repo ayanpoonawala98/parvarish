@@ -11,12 +11,15 @@ export function UrgencyBlock({
   signs: string[];
   skinNote?: boolean;
 }) {
+  // The rule line already says the headline sign. Never print it twice.
+  const list = signs.filter((s) => s.trim().toLowerCase() !== rule.trim().toLowerCase());
+
   return (
     <section className="urgent" aria-label="Get help now">
       <span className="label">Get help now if</span>
       <p className="rule">{rule}</p>
       <ul>
-        {signs.map((s) => {
+        {list.map((s) => {
           const [lead, ...rest] = s.split(':');
           const hasLead = rest.length > 0 && lead.length < 40;
           return (
