@@ -6,8 +6,9 @@ import { q4to6 } from './q-4-6y';
 import { q6to8 } from './q-6-8y';
 import { q8to10 } from './q-8-10y';
 import { qHealth } from './q-health';
+import { qExtra } from './q-extra';
 
-export const allQuestions: QA[] = [...q0to12, ...q1to2, ...q2to4, ...q4to6, ...q6to8, ...q8to10, ...qHealth];
+export const allQuestions: QA[] = [...q0to12, ...q1to2, ...q2to4, ...q4to6, ...q6to8, ...q8to10, ...qHealth, ...qExtra];
 
 export const questionBySlug = (slug: string) => allQuestions.find((q) => q.slug === slug);
 
