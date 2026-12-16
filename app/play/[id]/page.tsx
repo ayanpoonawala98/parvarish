@@ -27,7 +27,8 @@ export default async function PlayGamePage({ params }: { params: Promise<{ id: s
     <div className="wrap">
       <header className="play-game-head">
         <h1>
-          {game.titleHi} <span className="muted">/ {game.title}</span>
+          {game.titleHi}
+          <span className="play-title-en">{game.title}</span>
         </h1>
         <p className="small muted">
           {game.bands.map((b) => bands.find((x) => x.id === b)?.label ?? b).join(' · ')} · {game.minutes}

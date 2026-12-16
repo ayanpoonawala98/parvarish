@@ -510,3 +510,17 @@
 .play-game-head p {
   margin: 0 0 0.6rem;
 }
+
+/* The Hindi title leads; the English rides underneath in the sans, smaller. */
+.play-title-en {
+  display: block;
+  font-family: var(--sans, system-ui, sans-serif);
+  font-size: 0.82em;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-top: 0.15rem;
+}
+.play-game-head .play-title-en {
+  font-size: 0.72em;
+}

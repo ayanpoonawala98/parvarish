@@ -48,7 +48,8 @@ export default function PlayPage() {
                 <span className="tag green">{game.minutes}</span>
                 <h3 style={{ marginTop: '0.5rem' }}>
                   <Link href={`/play/${game.id}/`}>
-                    {game.titleHi} <span className="muted">/ {game.title}</span>
+                    {game.titleHi}
+                    <span className="play-title-en">{game.title}</span>
                   </Link>
                 </h3>
                 <p className="small muted mb0">{game.develops}</p>
