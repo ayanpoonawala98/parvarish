@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { bands, bandIds, bandById } from '../../../content/bands';
-import { reading } from '../../../content/reading';
-import { learningByBand } from '../../../content/learning';
-import { gamesByBand } from '../../../content/games';
-import { productsByBand } from '../../../content/products';
-import { milestonesByBand, schoolStageGoals } from '../../../content/milestones';
-import { questionsForBand } from '../../../content/questions';
-import { screenTimeLimits } from '../../../content/screenTime';
-import { SourceRefs } from '../../../components/SourceRefs';
-import { SearchPanel } from '../../../components/SearchPanel';
+import { bandIds, bandById } from '../../content/bands';
+import { reading } from '../../content/reading';
+import { learningByBand } from '../../content/learning';
+import { gamesByBand } from '../../content/games';
+import { productsByBand } from '../../content/products';
+import { milestonesByBand, schoolStageGoals } from '../../content/milestones';
+import { questionsForBand } from '../../content/questions';
+import { screenTimeLimits } from '../../content/screenTime';
+import { SourceRefs } from '../../components/SourceRefs';
+import { SearchPanel } from '../../components/SearchPanel';
 
 export function generateStaticParams() {
   return bandIds.map((band) => ({ band }));
@@ -19,10 +19,35 @@ export async function generateMetadata({ params }: { params: Promise<{ band: str
   const { band } = await params;
   const b = bandById(band);
   if (!b) return {};
-  return {
-    title: `${b.label}: reading, learning, games and products`,
-    description: b.intro,
-  };
+  return { title: `${b.label}: reading, learning, games and products`, description: b.intro };
+}
+
+function Shelf({
+  title,
+  seeAllHref,
+  seeAllLabel,
+  children,
+}: {
+  title: string;
+  seeAllHref?: string;
+  seeAllLabel?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="mt3">
+      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem' }}>
+        <h2 style={{ margin: 0 }}>{title}</h2>
+        {seeAllHref && (
+          <Link className="small" href={seeAllHref}>
+            {seeAllLabel ?? 'See all'}
+          </Link>
+        )}
+      </div>
+      <div className="grid two" style={{ marginTop: '0.8rem' }}>
+        {children}
+      </div>
+    </section>
+  );
 }
 
 export default async function BandPage({ params }: { params: Promise<{ band: string }> }) {
@@ -41,133 +66,103 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
   const prev = idx > 0 ? bandById(bandIds[idx - 1]) : null;
   const next = idx < bandIds.length - 1 ? bandById(bandIds[idx + 1]) : null;
 
+  const thisMonth = [
+    learning[0]?.expectBy,
+    learning[1]?.howToHelp,
+    games[0] ? `${games[0].title}: ${games[0].develops}` : undefined,
+  ].filter(Boolean) as string[];
+
+  const screen =
+    b.id === '0-12m' || b.id === '1-2y'
+      ? screenTimeLimits[0].iap
+      : b.id === '2-4y'
+        ? screenTimeLimits[1].iap
+        : screenTimeLimits[2].iap;
+
   return (
     <div className="wrap">
-      <section className="hero">
-        <span className="kicker">{b.short}</span>
-        <h1>{b.label}</h1>
-        <p className="lead">{b.intro}</p>
-        <SearchPanel initialBand={b.id} />
+      {/* Age rail: six bands, current one marked. */}
+      <nav className="chip-row no-print" style={{ paddingTop: '1.2rem' }} aria-label="Age bands">
+        {bandIds.map((id) => {
+          const bb = bandById(id)!;
+          return (
+            <Link key={id} href={`/ages/${id}/`} className={`chip${id === b.id ? ' on' : ''}`}>
+              {bb.label.replace(' years', 'y').replace(' months', 'm')}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <section style={{ paddingTop: '1.4rem' }}>
+        <h1 style={{ marginBottom: '0.3rem' }}>{b.label}</h1>
+        <p className="muted" style={{ marginTop: 0 }}>
+          {b.short} · {b.headline}
+        </p>
+        <p className="lead" style={{ maxWidth: '44rem' }}>
+          {b.intro}
+        </p>
       </section>
 
-      <section className="grid two">
-        <div className="card">
-          <h2>What is usually happening</h2>
-          <ul className="tick">
-            {b.whatsHappening.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-          <SourceRefs ids={b.sources} heading="Where this comes from" />
-        </div>
-        <div className="card">
-          <h2>What to focus on</h2>
-          <ul className="tick">
-            {b.parentFocus.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="mt3">
-        <h2>Reading at this age</h2>
-        <div className="card">
-          <h3>{guide.headline}</h3>
-          <p>
-            <strong>When to start:</strong> {guide.whenToStart}
-          </p>
-          <p>
-            <strong>How much:</strong> {guide.howMuch}
-          </p>
-          <ul className="tick">
-            {guide.howTo.map((h) => (
-              <li key={h}>{h}</li>
-            ))}
-          </ul>
-          <p className="mb0">
-            <Link href="/reading/">Full reading guide</Link>
-          </p>
-          <SourceRefs ids={guide.sources} />
-        </div>
-      </section>
-
-      <section className="mt3">
-        <h2>Learning: what to expect, and what is still normal</h2>
-        <div className="grid two">
-          {learning.map((l) => (
-            <div className="card" key={l.id}>
-              <span className="tag green">{l.domain}</span>
-              <h3 style={{ marginTop: '0.5rem' }}>{l.skill}</h3>
-              <p>{l.expectBy}</p>
-              <p className="small muted">
-                <strong>Reality check:</strong> {l.reality}
-              </p>
-              <p className="small mb0">
-                <strong>What helps:</strong> {l.howToHelp}
-              </p>
-            </div>
+      <section className="card" style={{ background: 'var(--paper-2)' }}>
+        <span className="tag green">This month</span>
+        <ul className="tick" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
+          {thisMonth.map((t) => (
+            <li key={t}>{t}</li>
           ))}
-        </div>
-        {school && (
-          <div className="card mt2">
-            <h3>{school.headline}</h3>
-            <ul className="tick">
-              {school.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <SourceRefs ids={school.sources} />
+        </ul>
+      </section>
+
+      <Shelf title="Read" seeAllHref="/reading/" seeAllLabel="All reading guides">
+        <Link href="/reading/" className="card card-link">
+          <span className="tag">Reading · {guide.howMuch.split(',')[0]}</span>
+          <h3 style={{ marginTop: '0.5rem' }}>{guide.headline}</h3>
+          <p className="small muted mb0">{guide.whenToStart}</p>
+        </Link>
+        {questions
+          .filter((q) => q.concerns.includes('reading'))
+          .slice(0, 1)
+          .map((q) => (
+            <Link key={q.slug} href={`/questions/${q.slug}/`} className="card card-link">
+              <span className="tag">Answer</span>
+              <h3 style={{ marginTop: '0.5rem' }}>{q.question}</h3>
+              <p className="small muted mb0">{q.short}</p>
+            </Link>
+          ))}
+      </Shelf>
+
+      <Shelf title="Do" seeAllHref={`/questions/?band=${b.id}`} seeAllLabel={`All ${questions.length} answers`}>
+        {learning.slice(0, 4).map((l) => (
+          <div className="card" key={l.id}>
+            <span className="tag">{l.domain}</span>
+            <h3 style={{ marginTop: '0.5rem' }}>{l.skill}</h3>
+            <p className="small mb0">{l.howToHelp}</p>
           </div>
-        )}
-      </section>
+        ))}
+      </Shelf>
 
-      <section className="mt3">
-        <h2>Mind games for {b.short.toLowerCase()}</h2>
-        <p className="muted">
-          Each one lists what you need, how to play, and what it develops. {games.length} games for this
-          band.
-        </p>
-        <div className="grid two">
-          {games.map((g) => (
-            <div className="card" key={g.id}>
-              <h3>{g.title}</h3>
-              <p className="small muted">
-                {g.minutes} · {g.domains.join(', ')}
-              </p>
-              <p>{g.develops}</p>
-              <p className="small mb0">
-                <strong>Materials:</strong> {g.materials.join(', ')}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt2">
-          <Link href="/games/">All games with full rules</Link>
-        </p>
-      </section>
+      <Shelf title="Play" seeAllHref="/games/" seeAllLabel="All games with rules">
+        {games.slice(0, 4).map((g) => (
+          <div className="card" key={g.id}>
+            <span className="tag">
+              {g.minutes.split(',')[0]} · {g.domains[0]}
+            </span>
+            <h3 style={{ marginTop: '0.5rem' }}>{g.title}</h3>
+            <p className="small muted mb0">{g.develops}</p>
+          </div>
+        ))}
+      </Shelf>
 
-      <section className="mt3">
-        <h2>Products worth buying at this age</h2>
-        <div className="grid two">
-          {products.map((p) => (
-            <div className="card" key={p.id}>
-              <h3>{p.name}</h3>
-              <p className="small muted">
-                ₹{p.priceInr.toLocaleString('en-IN')} · {p.where} ·{' '}
-                {p.priceBasis === 'verified' ? 'price checked' : 'market range'} {p.checkedOn}
-              </p>
-              <p>{p.why}</p>
-              <p className="small mb0">
-                <strong>Safety:</strong> {p.safety}
-              </p>
-            </div>
-          ))}
-        </div>
-        <p className="mt2">
-          <Link href="/products/">All products, and what not to buy</Link>
-        </p>
-      </section>
+      <Shelf title="Buy" seeAllHref="/products/" seeAllLabel="All products">
+        {products.slice(0, 2).map((p) => (
+          <div className="card" key={p.id}>
+            <span className="tag">
+              ₹{p.priceInr.toLocaleString('en-IN')} · {p.where}
+            </span>
+            <h3 style={{ marginTop: '0.5rem' }}>{p.name}</h3>
+            <p className="small muted mb0">{p.why}</p>
+          </div>
+        ))}
+      </Shelf>
 
       <section className="mt3 grid two">
         <div className="card">
@@ -181,43 +176,38 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
               ))}
             </ul>
           ) : (
-            <p>
-              The CDC milestone lists stop at 5 years. For this age the checkpoints are school skills,
-              shown above.
+            <p>The CDC lists stop at 5 years. For this age the checkpoints are school skills.</p>
+          )}
+          {school && (
+            <p className="small muted mb0">
+              <strong>{school.headline}</strong>
             </p>
           )}
-          <p className="mb0">
+          <p style={{ marginTop: '0.8rem', marginBottom: 0 }}>
             <Link href="/milestones/">Open the interactive checklist</Link>
           </p>
         </div>
         <div className="card">
           <h2>Screen and sleep</h2>
           <p>
-            <strong>Screen:</strong>{' '}
-            {screenTimeLimits.find((s) => s.age.includes(b.id === '0-12m' ? 'Under 2' : b.id === '1-2y' ? 'Under 2' : b.id === '2-4y' ? '2 to 4' : '5 to 10'))?.iap}
+            <strong>Screen:</strong> {screen}
           </p>
-          <p className="mb0">
-            <Link href="/screen-time/">Full screen time guidance</Link> ·{' '}
-            <Link href="/sleep/">Sleep by age</Link>
+          <p className="small muted">
+            <Link href="/screen-time/">All screen time rules</Link> · <Link href="/sleep/">Sleep by age</Link>
           </p>
+          <SourceRefs ids={b.sources} heading="Where this band comes from" />
         </div>
       </section>
 
       <section className="mt3">
-        <h2>Questions at this age</h2>
-        <ul className="clean">
-          {questions.slice(0, 14).map((q) => (
-            <li key={q.slug}>
-              <Link href={`/questions/${q.slug}/`}>{q.question}</Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt2">
-          <Link href={`/questions/?band=${b.id}`}>All {questions.length} questions for {b.label}</Link>
-        </p>
+        <h2>Ask about this age</h2>
+        <SearchPanel initialBand={b.id} />
       </section>
 
-      <nav className="mt3" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+      <nav
+        className="mt3 no-print"
+        style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}
+      >
         {prev ? <Link href={`/ages/${prev.id}/`}>← {prev.label}</Link> : <span />}
         {next ? <Link href={`/ages/${next.id}/`}>{next.label} →</Link> : <span />}
       </nav>
