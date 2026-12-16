@@ -96,9 +96,20 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
 
       <section className="card" style={{ background: 'var(--green-soft)', borderColor: 'transparent' }}>
         <h2 style={{ fontSize: '0.95rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--green)' }}>
-          What this builds
+          What it develops
         </h2>
-        <p className="mb0">{g.develops}</p>
+        <div className="chip-row" style={{ marginTop: 0 }}>
+          {g.domains.map((d) => (
+            <span key={d} className="chip" style={{ background: 'transparent' }}>
+              {d}
+            </span>
+          ))}
+        </div>
+        {g.safety ? null : (
+          <p className="small muted mb0" style={{ marginTop: '0.7rem' }}>
+            Do it for a few minutes at a time and stop while it is still fun.
+          </p>
+        )}
       </section>
 
       {g.safety && (
