@@ -8,6 +8,9 @@ import { productsByBand } from '../../../content/products';
 import { milestonesByBand, schoolStageGoals } from '../../../content/milestones';
 import { questionsForBand } from '../../../content/questions';
 import { screenTimeLimits } from '../../../content/screenTime';
+import { mindForBand, domainLabels } from '../../../content/mind';
+import { stepsForBand } from '../../../content/learningPath';
+import { playableGames } from '../../../content/playable';
 import { SourceRefs } from '../../../components/SourceRefs';
 import { SearchPanel } from '../../../components/SearchPanel';
 
@@ -19,35 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ band: str
   const { band } = await params;
   const b = bandById(band);
   if (!b) return {};
-  return { title: `${b.label}: reading, learning, games and products`, description: b.intro };
-}
-
-function Shelf({
-  title,
-  seeAllHref,
-  seeAllLabel,
-  children,
-}: {
-  title: string;
-  seeAllHref?: string;
-  seeAllLabel?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mt3">
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: '1rem' }}>
-        <h2 style={{ margin: 0 }}>{title}</h2>
-        {seeAllHref && (
-          <Link className="small" href={seeAllHref}>
-            {seeAllLabel ?? 'See all'}
-          </Link>
-        )}
-      </div>
-      <div className="grid two" style={{ marginTop: '0.8rem' }}>
-        {children}
-      </div>
-    </section>
-  );
+  return { title: `${b.label}: what is forming, and what to do`, description: b.intro };
 }
 
 export default async function BandPage({ params }: { params: Promise<{ band: string }> }) {
@@ -55,9 +30,12 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
   const b = bandById(band);
   if (!b) notFound();
 
+  const stage = mindForBand(b.id);
   const guide = reading.find((r) => r.bandId === b.id)!;
-  const learning = learningByBand(b.id);
-  const games = gamesByBand(b.id);
+  const activities = learningByBand(b.id);
+  const physical = gamesByBand(b.id);
+  const playable = playableGames.filter((g) => g.band === b.id);
+  const skills = stepsForBand(b.id);
   const products = productsByBand(b.id);
   const milestones = milestonesByBand(b.id);
   const school = schoolStageGoals.find((s) => s.bandId === b.id);
@@ -65,12 +43,6 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
   const idx = bandIds.indexOf(b.id);
   const prev = idx > 0 ? bandById(bandIds[idx - 1]) : null;
   const next = idx < bandIds.length - 1 ? bandById(bandIds[idx + 1]) : null;
-
-  const thisMonth = [
-    learning[0]?.expectBy,
-    learning[1]?.howToHelp,
-    games[0] ? `${games[0].title}: ${games[0].develops}` : undefined,
-  ].filter(Boolean) as string[];
 
   const screen =
     b.id === '0-12m' || b.id === '1-2y'
@@ -81,88 +53,198 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
 
   return (
     <div className="wrap">
-      {/* Age rail: six bands, current one marked. */}
-      <nav className="chip-row no-print" style={{ paddingTop: '1.2rem' }} aria-label="Age bands">
+      <nav className="chip-row no-print" style={{ paddingTop: '1.1rem', marginTop: 0 }} aria-label="Age bands">
         {bandIds.map((id) => {
           const bb = bandById(id)!;
           return (
             <Link key={id} href={`/ages/${id}/`} className={`chip${id === b.id ? ' on' : ''}`}>
-              {bb.label.replace(' years', 'y').replace(' months', 'm')}
+              {bb.label}
             </Link>
           );
         })}
       </nav>
 
-      <section style={{ paddingTop: '1.4rem' }}>
+      <section style={{ paddingTop: '1.2rem' }}>
         <h1 style={{ marginBottom: '0.3rem' }}>{b.label}</h1>
         <p className="muted" style={{ marginTop: 0 }}>
-          {b.short} · {b.headline}
+          {b.short} · {stage?.headline ?? b.headline}
         </p>
-        <p className="lead" style={{ maxWidth: '44rem' }}>
-          {b.intro}
+        <p className="lead" style={{ maxWidth: '42rem' }}>
+          {stage?.intro ?? b.intro}
         </p>
       </section>
 
-      <section className="card" style={{ background: 'var(--paper-2)' }}>
-        <span className="tag green">This month</span>
-        <ul className="tick" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
-          {thisMonth.map((t) => (
-            <li key={t}>{t}</li>
+      {stage && (
+        <section className="card" style={{ background: 'var(--paper-2)' }}>
+          <span className="tag green">This month</span>
+          <ul className="tick" style={{ marginTop: '0.6rem', marginBottom: 0 }}>
+            {stage.entries.slice(0, 3).map((e) => (
+              <li key={e.domain}>
+                <strong>{domainLabels[e.domain]}:</strong> {e.doToday}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Track 1: development and mind */}
+      {stage && (
+        <section className="mt3" id="mind">
+          <div className="shelf-head">
+            <h2>Development and mind</h2>
+            <Link className="shelf-all" href="/mind/">
+              Full path
+            </Link>
+          </div>
+          <p className="muted" style={{ marginTop: '0.3rem' }}>
+            What is forming in the mind at this age, what to do about it today, and how you will know it
+            is working.
+          </p>
+          <div className="grid two">
+            {stage.entries.map((e) => (
+              <div className="card" key={e.domain}>
+                <span className="tag">{domainLabels[e.domain]}</span>
+                <h3 style={{ marginTop: '0.5rem' }}>{e.forming}</h3>
+                <p className="small">{e.why}</p>
+                <p className="small">
+                  <strong>Do today:</strong> {e.doToday}
+                </p>
+                <p className="small muted mb0">
+                  <strong>Progress:</strong> {e.progress}
+                  {e.basis === 'judgement' ? ' · our judgement' : ''}
+                </p>
+              </div>
+            ))}
+          </div>
+          <SourceRefs ids={stage.sources} heading="Where this comes from" />
+        </section>
+      )}
+
+      {/* Track 2: activities */}
+      <section className="mt3" id="activities">
+        <div className="shelf-head">
+          <h2>Activities to do together</h2>
+          <Link className="shelf-all" href="/mind/">
+            How they fit
+          </Link>
+        </div>
+        <p className="muted" style={{ marginTop: '0.3rem' }}>
+          Parent-led, mostly with what is already in the house.
+        </p>
+        <div className="grid two">
+          {activities.slice(0, 4).map((l) => (
+            <div className="card" key={l.id}>
+              <span className="tag">{l.domain}</span>
+              <h3 style={{ marginTop: '0.5rem' }}>{l.skill}</h3>
+              <p className="small mb0">{l.howToHelp}</p>
+            </div>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <Shelf title="Read" seeAllHref="/reading/" seeAllLabel="All reading guides">
-        <Link href="/reading/" className="card card-link">
-          <span className="tag">Reading · {guide.howMuch.split(',')[0]}</span>
-          <h3 style={{ marginTop: '0.5rem' }}>{guide.headline}</h3>
-          <p className="small muted mb0">{guide.whenToStart}</p>
-        </Link>
-        {questions
-          .filter((q) => q.concerns.includes('reading'))
-          .slice(0, 1)
-          .map((q) => (
-            <Link key={q.slug} href={`/questions/${q.slug}/`} className="card card-link">
-              <span className="tag">Answer</span>
-              <h3 style={{ marginTop: '0.5rem' }}>{q.question}</h3>
-              <p className="small muted mb0">{q.short}</p>
+      {/* Track 3: games */}
+      <section className="mt3" id="games">
+        <div className="shelf-head">
+          <h2>Games to play</h2>
+          <Link className="shelf-all" href="/play/">
+            All playable games
+          </Link>
+        </div>
+        <div className="grid two">
+          {playable.map((g) => (
+            <Link key={g.id} href={`/play/${g.id}/`} className="card card-link">
+              <span className="tag green">Playable now · {g.ages}</span>
+              <h3 style={{ marginTop: '0.5rem' }}>{g.title}</h3>
+              <p className="small muted mb0">{g.develops}</p>
             </Link>
           ))}
-      </Shelf>
+          {physical.slice(0, 3).map((g) => (
+            <Link key={g.id} href={`/games/${g.id}/`} className="card card-link">
+              <span className="tag">
+                {g.minutes.split(',')[0]} · {g.domains[0]}
+              </span>
+              <h3 style={{ marginTop: '0.5rem' }}>{g.title}</h3>
+              <p className="small muted mb0">{g.develops}</p>
+            </Link>
+          ))}
+        </div>
+        {playable.length === 0 && (
+          <p className="small muted">
+            No screen games for this age: the guidance this site cites does not support screens below 2,
+            so the games here are parent-led physical play. <Link href="/play/">Why</Link>
+          </p>
+        )}
+      </section>
 
-      <Shelf title="Do" seeAllHref={`/questions/?band=${b.id}`} seeAllLabel={`All ${questions.length} answers`}>
-        {learning.slice(0, 4).map((l) => (
-          <div className="card" key={l.id}>
-            <span className="tag">{l.domain}</span>
-            <h3 style={{ marginTop: '0.5rem' }}>{l.skill}</h3>
-            <p className="small mb0">{l.howToHelp}</p>
-          </div>
-        ))}
-      </Shelf>
+      {/* Track 4: skills and learning */}
+      <section className="mt3" id="skills">
+        <div className="shelf-head">
+          <h2>Skills and learning</h2>
+          <Link className="shelf-all" href="/learn/">
+            All tracks
+          </Link>
+        </div>
+        <p className="muted" style={{ marginTop: '0.3rem' }}>
+          Reading, numbers, logic and coding. Free first, paid second.
+        </p>
+        <div className="grid two">
+          {skills.map((s) => (
+            <div className="card" key={s.id}>
+              <span className="tag">{s.track}</span>
+              <h3 style={{ marginTop: '0.5rem' }}>{s.title}</h3>
+              <p className="small">{s.what}</p>
+              <p className="small">
+                <strong>Free:</strong> {s.free}
+              </p>
+              <p className="small muted mb0">
+                <strong>Screen:</strong> {s.screen}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <Shelf title="Play" seeAllHref="/games/" seeAllLabel="All games with rules">
-        {games.slice(0, 4).map((g) => (
-          <div className="card" key={g.id}>
-            <span className="tag">
-              {g.minutes.split(',')[0]} · {g.domains[0]}
-            </span>
-            <h3 style={{ marginTop: '0.5rem' }}>{g.title}</h3>
-            <p className="small muted mb0">{g.develops}</p>
-          </div>
-        ))}
-      </Shelf>
+      {/* Reading */}
+      <section className="mt3" id="reading">
+        <div className="shelf-head">
+          <h2>Reading at this age</h2>
+          <Link className="shelf-all" href="/reading/">
+            Full guide
+          </Link>
+        </div>
+        <div className="card">
+          <h3>{guide.headline}</h3>
+          <p className="small">
+            <strong>How much:</strong> {guide.howMuch}
+          </p>
+          <ul className="tick">
+            {guide.howTo.slice(0, 3).map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-      <Shelf title="Buy" seeAllHref="/products/" seeAllLabel="All products">
-        {products.slice(0, 2).map((p) => (
-          <div className="card" key={p.id}>
-            <span className="tag">
-              ₹{p.priceInr.toLocaleString('en-IN')} · {p.where}
-            </span>
-            <h3 style={{ marginTop: '0.5rem' }}>{p.name}</h3>
-            <p className="small muted mb0">{p.why}</p>
-          </div>
-        ))}
-      </Shelf>
+      {/* Buy */}
+      <section className="mt3" id="buy">
+        <div className="shelf-head">
+          <h2>Buy</h2>
+          <Link className="shelf-all" href="/products/">
+            All products
+          </Link>
+        </div>
+        <div className="grid two">
+          {products.slice(0, 2).map((p) => (
+            <div className="card" key={p.id}>
+              <span className="tag">
+                ₹{p.priceInr.toLocaleString('en-IN')} · {p.where}
+              </span>
+              <h3 style={{ marginTop: '0.5rem' }}>{p.name}</h3>
+              <p className="small muted mb0">{p.why}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="mt3 grid two">
         <div className="card">
@@ -178,11 +260,7 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
           ) : (
             <p>The CDC lists stop at 5 years. For this age the checkpoints are school skills.</p>
           )}
-          {school && (
-            <p className="small muted mb0">
-              <strong>{school.headline}</strong>
-            </p>
-          )}
+          {school && <p className="small muted mb0">{school.headline}</p>}
           <p style={{ marginTop: '0.8rem', marginBottom: 0 }}>
             <Link href="/milestones/">Open the interactive checklist</Link>
           </p>
@@ -200,14 +278,16 @@ export default async function BandPage({ params }: { params: Promise<{ band: str
       </section>
 
       <section className="mt3">
-        <h2>Ask about this age</h2>
+        <div className="shelf-head">
+          <h2>Questions about this age</h2>
+          <Link className="shelf-all" href={`/questions/`}>
+            All {questions.length}
+          </Link>
+        </div>
         <SearchPanel initialBand={b.id} />
       </section>
 
-      <nav
-        className="mt3 no-print"
-        style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}
-      >
+      <nav className="mt3 no-print" style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
         {prev ? <Link href={`/ages/${prev.id}/`}>← {prev.label}</Link> : <span />}
         {next ? <Link href={`/ages/${next.id}/`}>{next.label} →</Link> : <span />}
       </nav>

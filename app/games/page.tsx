@@ -21,6 +21,15 @@ export default function GamesPage() {
         </p>
       </section>
 
+      <div className="card" style={{ background: 'var(--green-soft)', borderColor: 'transparent' }}>
+        <h2 style={{ fontSize: '1.1rem' }}>Seven of these are playable right now</h2>
+        <p className="mb0">
+          Memory pairs, colour hunt, counting, shapes, comparing, sequencing and first sounds, each with
+          one skill, no timer and nothing leaving the device.{' '}
+          <Link href="/play/">Play them here</Link>.
+        </p>
+      </div>
+
       <GamesExplorer games={games} />
 
       <section className="mt3">

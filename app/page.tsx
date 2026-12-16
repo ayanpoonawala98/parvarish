@@ -1,103 +1,119 @@
 import Link from 'next/link';
 import { SearchPanel } from '../components/SearchPanel';
 import { bands } from '../content/bands';
-import { concerns, allQuestions } from '../content/questions';
+import { mindForBand } from '../content/mind';
+import { allQuestions } from '../content/questions';
 import { featureSummary } from '../content/features';
 
-const startHere = [
-  'sleep-through-night',
-  'not-walking-15m',
-  'not-talking-25',
-  'screen-2-4',
-  'fever-when-to-worry',
-  'tantrums-start',
-  'reading-behind',
-  'picky-eating',
-];
-
 export default function HomePage() {
-  const starters = startHere
-    .map((s) => allQuestions.find((q) => q.slug === s))
-    .filter(Boolean);
-
   return (
     <div className="wrap">
       <section className="hero">
         <span className="kicker">0 months to 10 years</span>
-        <h1>Ask anything about your child.</h1>
+        <h1>What is forming in your child&apos;s mind now?</h1>
         <p className="lead">
-          One search, one short answer, and the source it came from. Every page here is built on
-          published guidance from the World Health Organization, the US CDC, the NHS, UNICEF and the
-          Indian Academy of Pediatrics. No filler, no ads, nothing to buy.
+          Attention, language, memory, curiosity, self-control. Pick your child&apos;s age and see what is
+          being built, what to do about it today, and what progress looks like.
         </p>
-        <SearchPanel />
-        <div className="chip-row">
+      </section>
+
+      <section aria-label="Choose an age">
+        <div className="chip-row" style={{ marginTop: 0 }}>
           {bands.map((b) => (
-            <Link key={b.id} className="chip" href={`/ages/${b.id}/`}>
+            <Link key={b.id} href={`/ages/${b.id}/`} className="chip">
               {b.label}
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="mt2">
-        <h2>Questions parents actually ask</h2>
+      <section className="mt3">
+        <div className="results-head">
+          <h2 style={{ margin: 0 }}>By age</h2>
+          <Link className="shelf-all" href="/mind/">
+            The full development path
+          </Link>
+        </div>
         <div className="grid two">
-          {starters.map((q) => (
-            <Link key={q!.slug} href={`/questions/${q!.slug}/`} className="card card-link">
-              <h3>{q!.question}</h3>
-              <p className="small muted mb0">{q!.short}</p>
-            </Link>
-          ))}
+          {bands.map((b) => {
+            const stage = mindForBand(b.id);
+            return (
+              <Link key={b.id} href={`/ages/${b.id}/`} className="card card-link">
+                <span className="tag">{b.label}</span>
+                <h3 style={{ marginTop: '0.5rem' }}>{stage?.headline ?? b.headline}</h3>
+                <p className="small muted mb0">{b.intro.split('.')[0]}.</p>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
       <section className="mt3">
-        <h2>Browse by age</h2>
-        <p className="muted">Reading, learning, games, products and milestones, matched to the age.</p>
-        <div className="grid three">
-          {bands.map((b) => (
-            <Link key={b.id} href={`/ages/${b.id}/`} className="card card-link band-card">
-              <span className="short">{b.short}</span>
-              <span className="age">{b.label}</span>
-              <strong>{b.headline}</strong>
-              <span className="small muted">{b.intro.slice(0, 110)}…</span>
-            </Link>
-          ))}
+        <h2>Four tracks, for every age</h2>
+        <div className="grid two">
+          <Link href="/mind/" className="card card-link">
+            <span className="tag green">Development</span>
+            <h3 style={{ marginTop: '0.5rem' }}>What is forming, and what to do today</h3>
+            <p className="small muted mb0">
+              Attention, memory, language, problem solving, curiosity and self-control, by band, with
+              what progress looks like.
+            </p>
+          </Link>
+          <Link href="/ages/2-4y/" className="card card-link">
+            <span className="tag green">Activities</span>
+            <h3 style={{ marginTop: '0.5rem' }}>Things you do with your child</h3>
+            <p className="small muted mb0">
+              Parent-led, mostly with what is already in the house, each with steps and what it builds.
+            </p>
+          </Link>
+          <Link href="/play/" className="card card-link">
+            <span className="tag green">Games</span>
+            <h3 style={{ marginTop: '0.5rem' }}>Things your child plays</h3>
+            <p className="small muted mb0">
+              Seven playable games from age 2, plus 34 physical games with rules. No timers, no accounts.
+            </p>
+          </Link>
+          <Link href="/learn/" className="card card-link">
+            <span className="tag green">Skills and learning</span>
+            <h3 style={{ marginTop: '0.5rem' }}>Reading, numbers, logic and coding</h3>
+            <p className="small muted mb0">
+              Free first, paid second, with what the child learns and what you have to do.
+            </p>
+          </Link>
         </div>
       </section>
 
       <section className="mt3">
-        <h2>Browse by concern</h2>
-        <div className="chip-row">
-          {concerns.map((c) => (
-            <Link key={c.id} className="chip" href={`/questions/?concern=${c.id}`}>
-              {c.label}
-            </Link>
-          ))}
+        <div className="results-head">
+          <h2 style={{ margin: 0 }}>Have a specific question?</h2>
         </div>
+        <p className="muted" style={{ marginTop: '-0.2rem' }}>
+          {allQuestions.length} answers, each with the source it came from. This is the supporting library,
+          not the front door.
+        </p>
+        <SearchPanel />
       </section>
 
       <section className="mt3 grid two">
         <div className="card">
           <h3>Built on sources, not opinions</h3>
           <p>
-            Every answer names the guideline behind it. Where two bodies disagree, both are shown. Where
-            something is our judgement rather than a sourced fact, it is labelled.
+            Every claim names the guideline behind it. Where two bodies disagree, both are shown. Where
+            something is our judgement, it is labelled.
           </p>
           <p className="mb0">
             <Link href="/sources/">See all sources</Link> · <Link href="/about/">How this works</Link>
           </p>
         </div>
         <div className="card">
-          <h3>{allQuestions.length} answers, {featureSummary.built} features built</h3>
+          <h3>{featureSummary.built} features built</h3>
           <p>
-            A question-first library across six age bands, plus screen time, sleep, safety, 15 languages
-            for children and a published list of 100 features.
+            Six age bands, four tracks, 15 languages for children, screen time, sleep and safety, with a
+            published list of 100 features and what was deliberately left out.
           </p>
           <p className="mb0">
             <Link href="/features/">Read the feature list</Link> ·{' '}
-            <Link href="/compare/">How this compares to other sites</Link>
+            <Link href="/compare/">How this compares</Link>
           </p>
         </div>
       </section>

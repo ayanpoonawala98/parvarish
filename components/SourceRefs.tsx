@@ -1,4 +1,6 @@
-import { sourceById } from '../content/sources';
+import { sourceById } from '@/content/sources';
+
+const CHECKED = 'Dec 2026';
 
 export function SourceRefs({ ids, heading = 'Sources' }: { ids: string[]; heading?: string }) {
   const list = ids.map(sourceById).filter(Boolean);
@@ -12,7 +14,7 @@ export function SourceRefs({ ids, heading = 'Sources' }: { ids: string[]; headin
             <a href={s!.url} target="_blank" rel="noopener noreferrer">
               {s!.org}: {s!.title}
             </a>{' '}
-            <span className="muted">({s!.year})</span>
+            <span className="muted">({s!.year}, checked {CHECKED})</span>
           </li>
         ))}
       </ol>

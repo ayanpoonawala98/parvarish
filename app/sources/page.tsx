@@ -7,19 +7,21 @@ export const metadata = {
     'Every source used on this site, what it covers and what it is used for, plus the topics where no credible source was found.',
 };
 
-const groups: { label: string; kind: string }[] = [
-  { label: 'Clinical guidelines and standards', kind: 'guideline' },
-  { label: 'Milestone and development sources', kind: 'milestones' },
-  { label: 'Health and parenting education', kind: 'education' },
-  { label: 'Education policy and data (India)', kind: 'policy' },
-  { label: 'Market and product data', kind: 'market' },
-  { label: 'Sites studied for comparison', kind: 'competitor' },
+const CHECKED = 'Dec 2026';
+
+const groups: { key: string; label: string }[] = [
+  { key: 'guideline', label: 'Clinical guidelines and standards' },
+  { key: 'milestones', label: 'Milestones and development' },
+  { key: 'education', label: 'Health and parenting education' },
+  { key: 'policy', label: 'Education policy and data (India)' },
+  { key: 'market', label: 'Market and product data' },
+  { key: 'competitor', label: 'Sites studied for comparison' },
 ];
 
 function kindOf(kind: string) {
   if (['clinical-guideline', 'government-standard'].includes(kind)) return 'guideline';
   if (kind === 'development-milestones') return 'milestones';
-  if (['health-education'].includes(kind)) return 'education';
+  if (kind === 'health-education') return 'education';
   if (kind === 'education-policy') return 'policy';
   if (kind === 'market-catalogue') return 'market';
   return 'competitor';
@@ -31,49 +33,91 @@ export default function SourcesPage() {
       <section className="hero">
         <h1>Sources</h1>
         <p className="lead">
-          {sources.length} sources, all opened and checked on 16 December 2026. Every answer, game,
-          product and band page on this site cites at least one of them, or is labelled as a judgement
-          call. {allQuestions.length} answers currently cite from this list.
+          {sources.length} sources, each opened and checked in {CHECKED}. Every answer, game, product and
+          band page cites at least one of them, or is labelled as a judgement call.
         </p>
       </section>
 
+      <nav className="chip-row no-print" style={{ marginTop: 0 }} aria-label="Source categories">
+        {groups.map((g) => (
+          <a key={g.key} className="chip" href={`#${g.key}`}>
+            {g.label}
+          </a>
+        ))}
+        <a className="chip" href="#gaps">
+          Gaps
+        </a>
+      </nav>
+
       {groups.map((g) => {
-        const list = sources.filter((s) => kindOf(s.kind) === g.kind);
+        const list = sources.filter((s) => kindOf(s.kind) === g.key);
         if (!list.length) return null;
         return (
-          <section className="mt3" key={g.kind}>
+          <section className="mt3" key={g.key} id={g.key}>
             <h2>{g.label}</h2>
-            <ul className="clean">
-              {list.map((s) => (
-                <li key={s.id}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    <strong>{s.org}</strong>: {s.title}
-                  </a>{' '}
-                  <span className="small muted">({s.year})</span>
-                  <div className="small">{s.covers}</div>
-                  <div className="small muted">Used for: {s.usedFor.join('; ')}</div>
-                </li>
-              ))}
-            </ul>
+            <div className="grid two">
+              {list.map((s) => {
+                const shown = s.usedFor.slice(0, 2);
+                const rest = s.usedFor.slice(2);
+                return (
+                  <div className="card source-card" key={s.id}>
+                    <div className="source-org">
+                      {s.org} · {s.year}
+                    </div>
+                    <a className="source-title" href={s.url} target="_blank" rel="noopener noreferrer">
+                      {s.title}
+                    </a>
+                    <p className="source-desc">{s.covers}</p>
+                    <div className="chip-row" style={{ marginTop: 0 }}>
+                      {shown.map((u) => (
+                        <span key={u} className="tag">
+                          {u}
+                        </span>
+                      ))}
+                      {rest.length > 0 && (
+                        <details>
+                          <summary className="tag" style={{ cursor: 'pointer', listStyle: 'none' }}>
+                            +{rest.length} more
+                          </summary>
+                          <div className="chip-row" style={{ marginTop: '0.4rem' }}>
+                            {rest.map((u) => (
+                              <span key={u} className="tag">
+                                {u}
+                              </span>
+                            ))}
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </section>
         );
       })}
 
-      <section className="mt3">
-        <h2>Gaps: topics where we could not find a credible source</h2>
+      <section className="mt3" id="gaps">
+        <h2>Gaps: topics where no credible source was found</h2>
         <p className="muted">
-          These are published rather than filled with a guess. Where a topic like this appears on the
-          site, it is labelled as our judgement.
+          Published rather than filled with a guess. Where a topic like this appears on the site, it is
+          labelled as our judgement.
         </p>
         <ul className="clean">
           {sourceGaps.map((g) => (
             <li key={g.topic}>
-              <strong>{g.topic}</strong>
-              <div className="small muted">{g.whatIsMissing}</div>
+              <div className="row">
+                <strong>{g.topic}</strong>
+                <div className="small muted">{g.whatIsMissing}</div>
+              </div>
             </li>
           ))}
         </ul>
       </section>
+
+      <p className="small muted mt3">
+        {allQuestions.length} answers currently cite from this list.
+      </p>
     </div>
   );
 }
