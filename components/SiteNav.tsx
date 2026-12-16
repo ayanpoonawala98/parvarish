@@ -34,6 +34,7 @@ const hiLabels: Record<string, string> = {
   'How this works': 'यह कैसे काम करता है',
   Sources: 'स्रोत',
   'Physical games': 'शारीरिक खेल',
+  Lessons: 'पाठ',
   More: 'और',
   Close: 'बंद करें',
   Reading_: 'पढ़ने का आकार',
@@ -69,6 +70,7 @@ const menuGroups: { label: string; items: { href: string; label: string }[] }[] 
     items: [
       { href: '/mind/', label: 'Mind' },
       { href: '/play/', label: 'Play' },
+      { href: '/cartoons/', label: 'Lessons' },
       { href: '/learn/', label: 'Learn' },
       { href: '/learning/', label: 'Learning, honestly' },
       { href: '/games/', label: 'Physical games' },

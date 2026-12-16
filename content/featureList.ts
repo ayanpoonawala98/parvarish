@@ -37,6 +37,8 @@ const hand: Omit<FeatureItem, 'n'>[] = [
   { group: 'Development and mind', name: 'Languages and multilingual homes', note: 'Fifteen home languages, and what the evidence says about mixing them.', href: '/languages/' },
   { group: 'Development and mind', name: 'Home safety by room', note: 'A checklist that remembers what you ticked.', href: '/home-safety/' },
 
+  { group: 'Games', name: 'Animated lessons made in the site', note: 'Four short lessons, one idea each, drawn in SVG and animated in code with captions on. No video files, nothing loaded from outside.', href: '/cartoons/' },
+  { group: 'Games', name: 'Reduced-motion lesson mode', note: 'The picture holds still and the captions carry the lesson.', href: '/cartoons/turn-taking/' },
   { group: 'Games', name: 'Playable games in the browser', note: 'Twelve games, all screen-light, none with a timer or a score to chase.', href: '/play/' },
   { group: 'Games', name: 'Physical games with no equipment', note: 'Thirty-four games for indoors, outdoors and small rooms.', href: '/games/' },
   { group: 'Games', name: 'Filter games by age and material', note: 'Narrow to what you actually have at home.', href: '/games/' },
