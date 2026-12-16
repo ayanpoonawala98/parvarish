@@ -117,10 +117,6 @@ export function TodayPanel() {
         ))}
       </div>
 
-      <p className="muted">
-        Three things for today, picked from everything written for {bands.find((b) => b.id === band)?.label}.
-      </p>
-
       <ol style={{ listStyle: 'none', padding: 0, margin: 0 }}>
         {items.map((item, i) => {
           const isDone = done.includes(item.id);

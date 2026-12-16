@@ -42,7 +42,7 @@ export default async function MindTopicPage({ params }: { params: Promise<{ topi
 
       {three.length ? (
         <section className="mt2">
-          <div className="section-label">This month, with a {bandLabel.toLowerCase()} child</div>
+          <div className="section-label">This month, for a child of {bandLabel.toLowerCase()}</div>
           <div className="grid two">
             {three.map((item) => (
               <div className="card" key={item.title}>
