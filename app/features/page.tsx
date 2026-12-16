@@ -1,55 +1,61 @@
-import { features, featureSummary } from '../../content/features';
-import { allQuestions } from '../../content/questions';
+import Link from 'next/link';
+import { featureList, featureGroups, featureCount } from '../../content/featureList';
 
 export const metadata = {
-  title: 'The 100-feature list',
+  title: `${featureCount} features, all live`,
   description:
-    'Every feature of Parvarish: what is built, what is planned and what was deliberately rejected, with the reason.',
+    'Every feature on this site, grouped and linked, with one line on what each does. Nothing is listed as planned.',
 };
 
 export default function FeaturesPage() {
-  const areas = Array.from(new Set(features.map((f) => f.area)));
-
   return (
     <div className="wrap">
       <section className="hero">
-        <h1>100 features</h1>
+        <h1>{featureCount} features, all live</h1>
         <p className="lead">
-          {featureSummary.built} built and working, {featureSummary.planned} designed but not shipped,{' '}
-          {featureSummary.rejected} considered and deliberately left out. Nothing on this list is marked
-          built unless it works on the site today. {allQuestions.length} answers are live.
+          Every line below opens something that works today. No roadmap, no &quot;coming soon&quot;, and no
+          feature that quietly depends on a server this site does not have.
         </p>
-        <div className="chip-row">
-          <span className="chip on">{featureSummary.built} built</span>
-          <span className="chip">{featureSummary.planned} planned</span>
-          <span className="chip">{featureSummary.rejected} rejected</span>
-        </div>
       </section>
 
-      {areas.map((area) => {
-        const list = features.filter((f) => f.area === area);
+      {featureGroups.map((group) => {
+        const items = featureList.filter((f) => f.group === group);
         return (
-          <section className="mt3" key={area}>
-            <h2>{area}</h2>
-            <ul className="clean">
-              {list.map((f) => (
-                <li key={f.id}>
-                  <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'baseline', flexWrap: 'wrap' }}>
-                    <span className="small muted">#{f.id}</span>
-                    <strong>{f.name}</strong>
-                    <span
-                      className={`tag ${f.status === 'built' ? 'green' : f.status === 'planned' ? '' : 'amber'}`}
-                    >
-                      {f.status}
-                    </span>
-                  </div>
-                  <div className="small muted">{f.note}</div>
-                </li>
-              ))}
-            </ul>
+          <section key={group} style={{ marginTop: '2rem' }}>
+            <div className="section-label">
+              {group} <span className="muted small">({items.length})</span>
+            </div>
+            <div className="table-wrap">
+              <table>
+                <tbody>
+                  {items.map((f) => (
+                    <tr key={f.n}>
+                      <td className="small muted" style={{ width: '2.5rem' }}>
+                        {f.n}
+                      </td>
+                      <td>
+                        <Link href={f.href}>
+                          <strong>{f.name}</strong>
+                        </Link>
+                        <div className="small muted">{f.note}</div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         );
       })}
+
+      <div className="card" style={{ marginTop: '2rem' }}>
+        <div className="section-label">The one honest exception</div>
+        <p className="small mb0">
+          The AI box needs a key, and the key is yours. The site holds none, so until you paste one the box
+          says it is not live and the cited search answers instead. Everything else above works with no
+          account, no key and no network beyond loading the page.
+        </p>
+      </div>
     </div>
   );
 }

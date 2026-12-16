@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 const KEY = 'parvarish.saved.v1';
 
@@ -72,10 +73,10 @@ export function SavedList({
     <ul className="clean">
       {saved.map((s) => (
         <li key={s.slug}>
-          <a href={`/questions/${s.slug}/`} style={{ textDecoration: 'none' }}>
+          <Link href={`/questions/${s.slug}/`} style={{ textDecoration: 'none' }}>
             <strong style={{ color: 'var(--ink)' }}>{s.question}</strong>
             <div className="small muted">{s.short}</div>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

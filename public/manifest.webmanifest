@@ -1,0 +1,11 @@
+{
+  "name": "Parvarish: answers for parents",
+  "short_name": "Parvarish",
+  "description": "Cited guidance for parents of children 0 to 10 in India.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#fbf7f0",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

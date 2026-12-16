@@ -4,6 +4,7 @@ import { allQuestions, relatedTo, questionBySlug, concerns } from '../../../cont
 import { bands } from '../../../content/bands';
 import { SourceRefs } from '../../../components/SourceRefs';
 import { SaveButton } from '../../../components/SaveButton';
+import { ShareBar } from '../../../components/ShareBar';
 import { UrgencyBlock } from '../../../components/UrgencyBlock';
 
 export function generateStaticParams() {
@@ -64,6 +65,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
 
         <div className="no-print" style={{ margin: '0.4rem 0 0' }}>
           <SaveButton slug={q.slug} />
+          <ShareBar title={q.question} />
         </div>
 
         {q.judgment && (

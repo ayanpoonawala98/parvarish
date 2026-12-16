@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Link from 'next/link';
 import { SiteNav } from '../components/SiteNav';
+import { Pwa } from '../components/Pwa';
 
 export const metadata: Metadata = {
   title: {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
   description:
     'Short, cited answers for parents of children from 0 months to 10 years. Reading, learning, games, products and safety, built on WHO, CDC, NHS, UNICEF and Indian Academy of Pediatrics guidance.',
   icons: { icon: '/icon.svg', apple: '/icon.svg' },
+  manifest: '/manifest.webmanifest',
   openGraph: {
     title: 'Parvarish: answers for parents of children 0 to 10',
     description: 'Short, cited answers for Indian parents, from 0 months to 10 years.',
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <Pwa />
         <SiteNav />
         <main id="main">{children}</main>
         <footer className="site-foot">
@@ -53,6 +56,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </li>
               <li>
                 <Link href="/reading/">Reading</Link>
+              </li>
+              <li>
+                <Link href="/tools/">Tools</Link>
+              </li>
+              <li>
+                <Link href="/ask/">Ask</Link>
               </li>
               <li>
                 <Link href="/features/">100 features</Link>
