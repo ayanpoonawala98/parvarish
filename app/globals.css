@@ -648,18 +648,18 @@ a.card-link:hover h3 {
   color: var(--ink);
   text-decoration: none;
 }
-a.card-link h3::after,
-.card h3 a::after {
-  content: ' ›';
-  color: var(--muted);
-  font-weight: 400;
-}
+/* The card edge and the hover lift carry the affordance, so no chevron. */
 
 /* --- 7. Nothing tappable under 44px. --- */
 .card h3 a,
 .clean li a,
 .results a,
-.results-head h2 a,
+.results-head h2 a {
+  display: block;
+  min-height: 44px;
+  padding-block: 6px;
+}
+
 summary.tag,
 .play-card a,
 .menu-sheet a,
