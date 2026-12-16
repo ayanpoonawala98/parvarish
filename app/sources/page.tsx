@@ -20,7 +20,8 @@ const groups: { key: string; label: string }[] = [
 
 function shortOrg(org: string) {
   // The eyebrow line carries the publisher only: no ISBNs, no long subtitles.
-  const first = org.split(/ ISBN|,|;/)[0].trim();
+  const cut = org.replace(/\s*\(?ISBN[^)]*\)?/gi, '').split(/[,;]/)[0].trim();
+  const first = cut.replace(/[·(]\s*$/, '').trim();
   return first.length > 90 ? `${first.slice(0, 88)}…` : first;
 }
 
