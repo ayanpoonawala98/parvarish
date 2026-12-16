@@ -61,7 +61,7 @@ export default function SourcesPage() {
         if (!list.length) return null;
         return (
           <details className="mt3" key={g.key} id={g.key} open={g.key === 'guideline'}>
-            <summary style={{ cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center' }}>
+            <summary style={{ cursor: 'pointer', minHeight: '44px', display: 'block', padding: '0.4rem 0' }}>
               <h2 style={{ margin: 0 }}>
                 {g.label} <span className="muted small">({list.length})</span>
               </h2>
@@ -73,7 +73,7 @@ export default function SourcesPage() {
                 return (
                   <div className="card source-card" key={s.id}>
                     <div className="source-org">
-                      {shortOrg(s.org)} · {s.year}
+                      {shortOrg(s.org)} · {s.year.replace(/\s*\(?ISBN[^)]*\)?/i, '').trim()}
                     </div>
                     <a className="source-title" href={s.url} target="_blank" rel="noopener noreferrer">
                       {s.title}
