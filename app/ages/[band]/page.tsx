@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { bandIds, bandById } from '../../content/bands';
-import { reading } from '../../content/reading';
-import { learningByBand } from '../../content/learning';
-import { gamesByBand } from '../../content/games';
-import { productsByBand } from '../../content/products';
-import { milestonesByBand, schoolStageGoals } from '../../content/milestones';
-import { questionsForBand } from '../../content/questions';
-import { screenTimeLimits } from '../../content/screenTime';
-import { SourceRefs } from '../../components/SourceRefs';
-import { SearchPanel } from '../../components/SearchPanel';
+import { bandIds, bandById } from '../../../content/bands';
+import { reading } from '../../../content/reading';
+import { learningByBand } from '../../../content/learning';
+import { gamesByBand } from '../../../content/games';
+import { productsByBand } from '../../../content/products';
+import { milestonesByBand, schoolStageGoals } from '../../../content/milestones';
+import { questionsForBand } from '../../../content/questions';
+import { screenTimeLimits } from '../../../content/screenTime';
+import { SourceRefs } from '../../../components/SourceRefs';
+import { SearchPanel } from '../../../components/SearchPanel';
 
 export function generateStaticParams() {
   return bandIds.map((band) => ({ band }));

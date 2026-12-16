@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { allQuestions, relatedTo, questionBySlug, concerns } from '../../content/questions';
-import { bands } from '../../content/bands';
-import { SourceRefs } from '../../components/SourceRefs';
+import { allQuestions, relatedTo, questionBySlug, concerns } from '../../../content/questions';
+import { bands } from '../../../content/bands';
+import { SourceRefs } from '../../../components/SourceRefs';
 
 export function generateStaticParams() {
   return allQuestions.map((q) => ({ slug: q.slug }));
