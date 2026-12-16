@@ -35,6 +35,24 @@ export function GamesExplorer({ games }: { games: Game[] }) {
 
   return (
     <div>
+      <div className="grid two">
+        {shown.map((g) => (
+          <div className="card" key={g.id}>
+            <span className="tag">
+              {g.minutes.split(',')[0]} · {g.domains[0]}
+            </span>
+            <h3 style={{ marginTop: '0.5rem' }}>
+              <Link href={`/games/${g.id}/`}>{g.title}</Link>
+            </h3>
+            <p className="small muted mb0">{g.develops}</p>
+            <p className="small" style={{ marginTop: '0.5rem', marginBottom: 0 }}>
+              <Link href={`/games/${g.id}/`}>Open the full activity</Link>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* FILTERS_AFTER: the games come first, the filters follow. */}
       <div className="search-card no-print">
         <div className="chip-row" style={{ marginTop: 0 }}>
           <button type="button" className={`chip${time === 'any' ? ' on' : ''}`} onClick={() => setTime('any')}>
@@ -65,22 +83,6 @@ export function GamesExplorer({ games }: { games: Game[] }) {
         </p>
       </div>
 
-      <div className="grid two">
-        {shown.map((g) => (
-          <div className="card" key={g.id}>
-            <span className="tag">
-              {g.minutes.split(',')[0]} · {g.domains[0]}
-            </span>
-            <h3 style={{ marginTop: '0.5rem' }}>
-              <Link href={`/games/${g.id}/`}>{g.title}</Link>
-            </h3>
-            <p className="small muted mb0">{g.develops}</p>
-            <p className="small" style={{ marginTop: '0.5rem', marginBottom: 0 }}>
-              <Link href={`/games/${g.id}/`}>Open the full activity</Link>
-            </p>
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

@@ -16,29 +16,15 @@ export default function LanguagesPage() {
         <p className="lead">{languageFraming.headline}. Pick a language and start with greetings, numbers and eight everyday words.</p>
       </section>
 
-      <section className="card">
-        <ul className="tick">
-          {languageFraming.points.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-        <SourceRefs ids={languageFraming.sources} />
-      </section>
+      <nav className="chip-row no-print" aria-label="Jump to a language">
+        {languages.map((l) => (
+          <a key={l.id} className="chip" href={`#${l.id}`}>
+            {l.name}
+          </a>
+        ))}
+      </nav>
 
-      <section className="mt3">
-        <h2>How to start, by age</h2>
-        <ul className="clean">
-          {languageHowTo.map((h) => (
-            <li key={h.age}>
-              <strong>{h.age}</strong>
-              <div className="small muted">{h.advice}</div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <p className="small muted mt2">{languageNote}</p>
-
+      {/* LANGUAGES_FIRST: the languages are the page, the guidance follows. */}
       {languages.map((l) => (
         <section className="mt3" key={l.id} id={l.id}>
           <div className="card lang-card">
@@ -90,6 +76,29 @@ export default function LanguagesPage() {
       ))}
 
       <SourceRefs ids={['aap-bilingual', 'ztt-dual-language', 'asha-milestones', 'aap-literacy']} />
+      <section className="card">
+        <ul className="tick">
+          {languageFraming.points.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <SourceRefs ids={languageFraming.sources} />
+      </section>
+
+      <section className="mt3">
+        <h2>How to start, by age</h2>
+        <ul className="clean">
+          {languageHowTo.map((h) => (
+            <li key={h.age}>
+              <strong>{h.age}</strong>
+              <div className="small muted">{h.advice}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="small muted mt2">{languageNote}</p>
+
     </div>
   );
 }

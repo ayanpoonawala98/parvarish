@@ -18,6 +18,12 @@ const groups: { key: string; label: string }[] = [
   { key: 'competitor', label: 'Sites studied for comparison' },
 ];
 
+function shortOrg(org: string) {
+  // The eyebrow line carries the publisher only: no ISBNs, no long subtitles.
+  const first = org.split(/ ISBN|,|;/)[0].trim();
+  return first.length > 90 ? `${first.slice(0, 88)}…` : first;
+}
+
 function kindOf(kind: string) {
   if (['clinical-guideline', 'government-standard'].includes(kind)) return 'guideline';
   if (kind === 'development-milestones') return 'milestones';
@@ -53,8 +59,12 @@ export default function SourcesPage() {
         const list = sources.filter((s) => kindOf(s.kind) === g.key);
         if (!list.length) return null;
         return (
-          <section className="mt3" key={g.key} id={g.key}>
-            <h2>{g.label}</h2>
+          <details className="mt3" key={g.key} id={g.key} open={g.key === 'guideline'}>
+            <summary style={{ cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center' }}>
+              <h2 style={{ margin: 0 }}>
+                {g.label} <span className="muted small">({list.length})</span>
+              </h2>
+            </summary>
             <div className="grid two">
               {list.map((s) => {
                 const shown = s.usedFor.slice(0, 2);
@@ -62,7 +72,7 @@ export default function SourcesPage() {
                 return (
                   <div className="card source-card" key={s.id}>
                     <div className="source-org">
-                      {s.org} · {s.year}
+                      {shortOrg(s.org)} · {s.year}
                     </div>
                     <a className="source-title" href={s.url} target="_blank" rel="noopener noreferrer">
                       {s.title}
@@ -93,7 +103,7 @@ export default function SourcesPage() {
                 );
               })}
             </div>
-          </section>
+          </details>
         );
       })}
 

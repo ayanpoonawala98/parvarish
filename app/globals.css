@@ -20,7 +20,7 @@
   --shadow: 0 1px 2px rgba(34, 29, 24, 0.05), 0 6px 18px rgba(34, 29, 24, 0.06);
   --max: 68rem;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --serif: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -604,4 +604,20 @@ h3 {
   text-decoration: none;
   border-bottom: 1px solid var(--line);
   padding-bottom: 1px;
+}
+
+
+/* Hindi interface text uses Noto Sans Devanagari; Latin keeps the serif/sans pair. */
+html[lang='hi'] body,
+html[lang='hi'] .section-label,
+html[lang='hi'] .chip,
+html[lang='hi'] .btn,
+html[lang='hi'] nav a {
+  font-family: var(--font-deva), var(--sans);
+}
+html[lang='hi'] h1,
+html[lang='hi'] h2,
+html[lang='hi'] h3 {
+  font-family: var(--font-deva), var(--serif);
+  letter-spacing: 0;
 }

@@ -49,6 +49,10 @@ export function QuestionsBrowser({ questions }: { questions: QA[] }) {
             </button>
           )}
         </div>
+        <details className="no-print" style={{ marginTop: '0.5rem' }}>
+          <summary className="chip" style={{ cursor: 'pointer', display: 'inline-flex', minHeight: '44px', alignItems: 'center' }}>
+            Filter by concern{concern !== 'all' ? `: ${concerns.find((c) => c.id === concern)?.label ?? ''}` : ''}
+          </summary>
         <div className="chip-row" style={{ marginTop: '0.5rem' }}>
           <button
             type="button"
@@ -68,6 +72,7 @@ export function QuestionsBrowser({ questions }: { questions: QA[] }) {
             </button>
           ))}
         </div>
+        </details>
       </div>
 
       <p className="small muted" style={{ margin: '0.7rem 0 0' }}>

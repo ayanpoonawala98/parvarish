@@ -1,0 +1,101 @@
+/* --- motion layer: short, eased, and fully off when the reader asks for calm --- */
+@media (prefers-reduced-motion: no-preference) {
+  .card,
+  .btn,
+  .chip,
+  .card-link,
+  .tag {
+    transition:
+      transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 200ms ease,
+      border-color 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .card-link:hover,
+  a.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(34, 29, 24, 0.06), 0 12px 28px rgba(34, 29, 24, 0.1);
+  }
+
+  .btn:active,
+  .chip:active,
+  .card-link:active {
+    transform: scale(0.98);
+  }
+
+  .btn:hover {
+    filter: brightness(1.04);
+  }
+
+  main {
+    animation: page-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .reveal-in {
+    animation: rise-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* The block a parent reads at 2am arrives with weight, once. */
+  .urgent {
+    animation: settle-in 420ms cubic-bezier(0.16, 0.8, 0.24, 1) both;
+  }
+
+  .play-tile,
+  .play-choice {
+    transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .play-tile:active,
+  .play-choice:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0.001;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0.001;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle-in {
+  from {
+    opacity: 0.001;
+    transform: translateY(6px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Calm mode: every animation and transition off, nothing moving at all. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-link:hover,
+  a.card:hover {
+    transform: none;
+  }
+}

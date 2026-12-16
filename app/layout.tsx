@@ -1,8 +1,29 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './motion.css';
 import Link from 'next/link';
+import localFont from 'next/font/local';
 import { SiteNav } from '../components/SiteNav';
 import { Pwa } from '../components/Pwa';
+import { Reveal } from '../components/Reveal';
+
+// Self-hosted, so there is no third-party request and no layout shift: one
+// variable serif for headings, Noto Sans Devanagari for the Hindi interface.
+const serif = localFont({
+  src: './fonts/serif-latin.woff2',
+  variable: '--font-serif',
+  display: 'swap',
+  weight: '400 700',
+  fallback: ['Iowan Old Style', 'Palatino Linotype', 'Palatino', 'Georgia', 'serif'],
+});
+
+const deva = localFont({
+  src: './fonts/noto-devanagari.woff2',
+  variable: '--font-deva',
+  display: 'swap',
+  weight: '400 700',
+  fallback: ['Noto Sans Devanagari', 'Nirmala UI', 'Mangal', 'sans-serif'],
+});
 
 // Every static asset path needs the base path, or the manifest and icons 404
 // on GitHub Pages and the install prompt never works.
@@ -36,12 +57,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${serif.variable} ${deva.variable}`}>
       <body>
         <a className="skip" href="#main">
           Skip to content
         </a>
         <Pwa />
+        <Reveal />
         <SiteNav />
         <main id="main">{children}</main>
         <footer className="site-foot">
