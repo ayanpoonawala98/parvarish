@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fages\u002F[band]","\u002Fcartoons\u002F[id]","\u002Fgames\u002F[id]","\u002Fmind\u002F[topic]","\u002Fplay\u002F[id]","\u002Fquestions\u002F[slug]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
