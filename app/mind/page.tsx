@@ -51,7 +51,7 @@ export default function MindPage() {
 
       <section className="v-block">
         <h2>
-          Aath ksamtayein
+          Aath kshamtayein
           <span className="v-h2en">Eight capacities, one page each</span>
         </h2>
         <div className="v-grid">

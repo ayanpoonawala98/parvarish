@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { planBands } from '../content/learningPack';
 import { activeChild } from '../lib/store';
+import { Art } from './art';
 
 interface Week {
   week: number;
@@ -32,19 +33,31 @@ export function PlanToday() {
   if (!week) return null;
 
   return (
-    <div className="card">
-      <div className="section-label">
-        This week&apos;s learning step {named ? `for the child on this device (${bandId})` : `(${bandId})`}
+    <div className="v-card" style={{ marginTop: '1rem' }}>
+      <div className="v-face" style={{ cursor: 'default' }}>
+        <span className="v-art">
+          <Art name="pencil" size={30} />
+        </span>
+        <span className="v-label">
+          <strong>Is hafte ka kadam</strong>
+          <span className="v-en">
+            This week&apos;s learning step{named ? ` for the child on this device (${bandId})` : ` (${bandId})`}
+          </span>
+        </span>
+        <span className="v-line">{week.do}</span>
       </div>
-      <p className="small mb0">
-        <strong>Do:</strong> {week.do}
-      </p>
-      <p className="small muted mb0">
-        <strong>Say:</strong> {week.say}
-      </p>
-      <p className="small" style={{ marginBottom: 0 }}>
-        <Link href="/learning/plan/">The whole four-week plan</Link>
-      </p>
+      <details className="v-more" style={{ marginTop: '0.5rem' }}>
+        <summary>Pura padho</summary>
+        <p>
+          <strong>Do:</strong> {week.do}
+        </p>
+        <p>
+          <strong>Say:</strong> {week.say}
+        </p>
+        <p className="small" style={{ marginBottom: 0 }}>
+          <Link href="/learning/plan/">The whole four-week plan</Link>
+        </p>
+      </details>
     </div>
   );
 }
