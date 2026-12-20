@@ -14,6 +14,7 @@ const groups: { key: string; label: string }[] = [
   { key: 'milestones', label: 'Milestones and development' },
   { key: 'education', label: 'Health and parenting education' },
   { key: 'policy', label: 'Education policy and data (India)' },
+  { key: 'research', label: 'Peer-reviewed studies' },
   { key: 'market', label: 'Market and product data' },
   { key: 'competitor', label: 'Sites studied for comparison' },
 ];
@@ -31,6 +32,7 @@ function kindOf(kind: string) {
   if (kind === 'health-education') return 'education';
   if (kind === 'education-policy') return 'policy';
   if (kind === 'market-catalogue') return 'market';
+  if (kind === 'peer-reviewed') return 'research';
   return 'competitor';
 }
 

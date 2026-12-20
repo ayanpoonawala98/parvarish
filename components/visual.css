@@ -1,0 +1,609 @@
+/* The visual layer: icons first, short lines, detail one tap down. */
+
+.visual {
+  padding-bottom: 3rem;
+}
+
+/* age rail */
+.v-rail {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.9rem 0 0.2rem;
+  scrollbar-width: none;
+}
+
+.v-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.v-rail-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 3.9rem;
+  min-height: 56px;
+  padding: 0.45rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.v-rail-item.on {
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.v-rail-art {
+  line-height: 0;
+}
+
+.v-rail-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.01em;
+}
+
+/* band head */
+.v-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.7rem 0.9rem;
+  padding: 1.1rem 0 0.2rem;
+}
+
+.v-head-art {
+  color: var(--ink-2);
+  line-height: 0;
+}
+
+.v-head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.v-sub {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+  line-height: 1.35;
+}
+
+/* blocks */
+.v-block {
+  margin-top: 1.7rem;
+}
+
+.v-block h2 {
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.7rem;
+}
+
+.v-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.v-grid-seven {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 560px) {
+  .v-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .v-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .v-grid-seven {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.v-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 0.7rem 0.75rem 0.75rem;
+  min-height: 44px;
+}
+
+.v-card summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.55rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+}
+
+.v-card summary::-webkit-details-marker,
+.v-checks summary::-webkit-details-marker {
+  display: none;
+}
+
+.v-art {
+  color: var(--ink-2);
+  line-height: 0;
+  grid-row: span 2;
+}
+
+.v-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.v-label strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.v-en {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.v-num {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-2);
+  grid-row: span 2;
+}
+
+.v-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  line-height: 1.35;
+  margin-top: 0.35rem;
+}
+
+.v-body {
+  border-top: 1px solid var(--line);
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.v-body p {
+  margin: 0 0 0.5rem;
+}
+
+.v-muted {
+  color: var(--muted);
+}
+
+.v-list {
+  margin: 0 0 0.5rem;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+}
+
+.v-list li {
+  margin-bottom: 0.35rem;
+}
+
+/* progress and not-worth-worrying rows */
+.v-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v-checks li {
+  display: grid;
+  grid-template-columns: 1.3rem 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.v-checks li:last-child {
+  border-bottom: 0;
+}
+
+.v-tick {
+  color: var(--green);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.v-checks-quiet .v-tick {
+  color: var(--muted);
+}
+
+.v-checks summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+}
+
+.v-body-text {
+  margin: 0.4rem 0 0;
+  color: var(--ink-2);
+}
+
+/* the tappable face of a tile: same grid as the old summary, but a button */
+.v-face {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.55rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.v-card.v-open {
+  grid-column: 1 / -1;
+  border-color: var(--ink-2);
+}
+
+.v-card.v-open .v-face {
+  min-height: 0;
+}
+
+/* teasers run to two lines and fade out rather than clipping mid-word */
+.v-line {
+  position: relative;
+  display: block;
+  max-height: 2.75em;
+  overflow: hidden;
+  padding-right: 0.4rem;
+}
+
+.v-line::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.6rem;
+  height: 1.4em;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--card) 90%);
+  pointer-events: none;
+}
+
+.v-card.v-open .v-line {
+  display: none;
+}
+
+/* the four tracks under the heading, small and level */
+.v-tracks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.v-tracks a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 72px;
+  padding: 0.45rem 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.v-tracks a strong {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.v-tracks a .v-en {
+  font-size: 0.6rem;
+  color: var(--muted);
+  line-height: 1.05;
+}
+
+.v-tracks a:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+/* section heading: Hindi first, English small underneath */
+.v-h2en {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+
+/* inside an open tile: one short line per idea, long text behind a second tap */
+.v-rows {
+  margin: 0;
+}
+
+.v-row {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.v-row dt {
+  color: var(--muted);
+  font-size: 0.76rem;
+  padding-top: 0.1rem;
+}
+
+.v-row dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.v-more {
+  margin-top: 0.55rem;
+  font-size: 0.84rem;
+}
+
+.v-more summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--muted);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.v-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.v-more summary::after {
+  content: '›';
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.v-more[open] summary::after {
+  content: '⌄';
+}
+
+.v-more p {
+  margin: 0.2rem 0 0.5rem;
+  color: var(--ink-2);
+}
+
+/* a tile that is a link rather than an opener */
+.v-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 0.7rem 0.75rem 0.75rem;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.v-link .v-line {
+  grid-column: 1 / -1;
+}
+
+.v-foot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 700px) {
+  .v-foot-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.v-foot-grid a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 64px;
+  padding: 0.5rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.v-foot-grid a:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+/* how it develops: a path of numbered stops, drawn not written */
+.v-path {
+  list-style: none;
+  margin: 0;
+  padding: 0.2rem 0 0.2rem 1.5rem;
+  position: relative;
+}
+
+.v-path::before {
+  content: '';
+  position: absolute;
+  left: 0.42rem;
+  top: 0.9rem;
+  bottom: 0.9rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.v-path li {
+  position: relative;
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.v-path li::before {
+  content: '';
+  position: absolute;
+  left: -1.22rem;
+  top: 0.85rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1.5px solid var(--ink-2);
+}
+
+/* yes / no / ignore lists */
+.v-marks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.v-marks li {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.v-marks li:last-child {
+  border-bottom: 0;
+}
+
+.v-marks .m {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.v-marks-yes .m {
+  color: var(--green);
+}
+
+.v-marks-no .m {
+  color: var(--accent);
+}
+
+.v-marks-dot .m {
+  color: var(--muted);
+}
+
+/* verdict state: a colour and a word, never a colour alone */
+.v-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.v-dot-bad {
+  background: var(--accent);
+}
+
+.v-dot-mid {
+  background: var(--amber);
+}
+
+.v-dot-ok {
+  background: var(--green);
+}
+
+.v-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.v-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.v-counts div {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  padding: 0.5rem 0.55rem;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+
+.v-counts b {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin-bottom: 0.1rem;
+}
+
+/* small quiet card for a caveat */
+.v-quiet {
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  padding: 0.7rem 0.8rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  background: var(--paper-2);
+}

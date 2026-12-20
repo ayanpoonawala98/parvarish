@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const lesson = lessonById(id);
   if (!lesson) return {};
-  return { title: `${lesson.titleHi} / ${lesson.title}`, description: lesson.idea };
+  return { title: `${lesson.titleHi} / ${lesson.title}`, description: lesson.alt };
 }
 
 export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
@@ -35,36 +35,22 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
           {lesson.titleHi}
           <span className="play-title-en">{lesson.title}</span>
         </h1>
-        <p className="small muted">
-          {lesson.bandLabel} · {lesson.seconds} seconds · captions on
-        </p>
       </header>
 
       <LessonPlayer lesson={lesson} />
 
-      <section className="mt3">
-        <h2>What this teaches</h2>
-        <p className="mb0">{lesson.takeaway}</p>
-        <p className="small muted">
-          <strong>Straight after:</strong> {lesson.after}
-        </p>
-      </section>
-
-      <section className="mt3">
-        <h2>More</h2>
-        <div className="chip-row">
-          {others.map((o) => (
-            <Link key={o.id} className="chip" href={`/cartoons/${o.id}/`}>
-              {o.titleHi}
-            </Link>
-          ))}
-          <Link className="chip" href={`/ages/${lesson.band}/`}>
-            {lesson.bandLabel} page
+      <div className="chip-row" style={{ marginTop: '1.6rem' }}>
+        {others.map((o) => (
+          <Link key={o.id} className="chip" href={`/cartoons/${o.id}/`}>
+            {o.titleHi}
           </Link>
-        </div>
-      </section>
+        ))}
+      </div>
 
-      <SourceRefs ids={lesson.sources} heading="Sources for this idea" />
+      <details className="lesson-sources">
+        <summary>Sources</summary>
+        <SourceRefs ids={lesson.sources} heading="Sources for this idea" />
+      </details>
     </div>
   );
 }

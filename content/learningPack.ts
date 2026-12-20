@@ -1474,25 +1474,25 @@ export const planBands = [
       {
         "week": 1,
         "read": "Two one-minute book sits a day",
-        "do": "pc-01 kick the hanging cloth",
+        "do": "Kick the hanging cloth",
         "say": "Narrate everything you are doing, in your own language"
       },
       {
         "week": 2,
         "read": "Same rhyme at every nappy change",
-        "do": "pc-02 where did it go",
+        "do": "Where did it go",
         "say": "Name what the baby looks at"
       },
       {
         "week": 3,
         "read": "Board book with one bold picture per page",
-        "do": "pc-03 same sound, same step",
+        "do": "Same sound, same step",
         "say": "Copy the sounds the baby makes back to them"
       },
       {
         "week": 4,
         "read": "Repeat the week-1 book",
-        "do": "pc-01 again, both sides",
+        "do": "Kick the hanging cloth again, both sides",
         "say": "Count out loud: two spoons, three rotis"
       }
     ]
@@ -1503,25 +1503,25 @@ export const planBands = [
       {
         "week": 1,
         "read": "Board book the child chooses",
-        "do": "pc-04 two-step helper",
+        "do": "Two-step helper",
         "say": "Say the two steps in order before the child starts"
       },
       {
         "week": 2,
         "read": "Book with flaps",
-        "do": "pc-05 sort the sabzi, large objects only",
+        "do": "Sort the sabzi, large objects only",
         "say": "One for you, one for me"
       },
       {
         "week": 3,
         "read": "The same book for the fifth time",
-        "do": "pc-06 up, down, in, out",
+        "do": "Up, down, in, out",
         "say": "Where is the ball?"
       },
       {
         "week": 4,
         "read": "Book about a routine (bath, sleep, food)",
-        "do": "pc-07 again and again",
+        "do": "Again and again",
         "say": "What comes next?"
       }
     ]
@@ -1532,25 +1532,25 @@ export const planBands = [
       {
         "week": 1,
         "read": "Ten minutes, same time daily",
-        "do": "pc-08 clap pattern, you continue",
+        "do": "Clap pattern, you continue",
         "say": "Say the pattern rule out loud"
       },
       {
         "week": 2,
         "read": "Ask what happens next before turning the page",
-        "do": "pc-09 dress the doll, in order",
+        "do": "Dress the doll, in order",
         "say": "What went wrong here?"
       },
       {
         "week": 3,
         "read": "Book about feelings",
-        "do": "pc-10 jungle sorting",
+        "do": "Jungle sorting",
         "say": "Can the same animal be in two groups?"
       },
       {
         "week": 4,
         "read": "Let the child 'read' a known book from memory",
-        "do": "pc-11 you are the robot",
+        "do": "You are the robot",
         "say": "Two steps forward, turn right"
       }
     ]
@@ -1561,25 +1561,25 @@ export const planBands = [
       {
         "week": 1,
         "read": "Fifteen minutes plus talk",
-        "do": "pc-14 lay the table, broken down",
+        "do": "Lay the table, broken down",
         "say": "What are all the jobs in this?"
       },
       {
         "week": 2,
         "read": "Rhyme and syllable clapping in your language",
-        "do": "pc-15 postman's PIN code",
+        "do": "Postman's PIN code",
         "say": "Is there a faster way to sort?"
       },
       {
         "week": 3,
         "read": "Child tells the story from the pictures",
-        "do": "pc-16 repeat it, then loop it",
+        "do": "Repeat it, then loop it",
         "say": "Do it five times: that is one line, not five"
       },
       {
         "week": 4,
         "read": "Fifteen minutes, child chooses",
-        "do": "pc-17 map of your own street",
+        "do": "Map of your own street",
         "say": "What did you leave out of your map?"
       }
     ]
@@ -1590,25 +1590,25 @@ export const planBands = [
       {
         "week": 1,
         "read": "Twenty minutes, still read aloud to them",
-        "do": "pc-18 find my bug",
+        "do": "Find my bug",
         "say": "Which one instruction caused this?"
       },
       {
         "week": 2,
         "read": "Easy book at their level, read to you",
-        "do": "pc-19 story in the right order",
+        "do": "Story in the right order",
         "say": "What if that had not happened?"
       },
       {
         "week": 3,
         "read": "Free choice, comics allowed",
-        "do": "pc-15 postman's PIN code again, bigger set",
+        "do": "Postman's PIN code again, bigger set",
         "say": "How would you find one letter fast?"
       },
       {
         "week": 4,
         "read": "Twenty minutes",
-        "do": "pc-14 lay the table, now write the steps as slips",
+        "do": "Lay the table, now write the steps as slips",
         "say": "Could someone else follow your list?"
       }
     ]

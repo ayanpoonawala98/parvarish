@@ -717,3 +717,141 @@ details > summary > h2 { display: inline-block; }
 .play-game-head {
   padding-top: 1.4rem;
 }
+
+/* a tile that is also a button (pickers) */
+button.tile {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile.on {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.picker-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .picker-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Today: one row per thing, a drawing and a few words */
+.today-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 0.95rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.today-tick {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.today-tick.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.today-art {
+  flex: 0 0 auto;
+  color: var(--ink-2);
+  line-height: 0;
+}
+
+.today-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.today-label {
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.today-tag {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.today-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.today-foot-links a {
+  color: var(--muted);
+}
+
+/* daily inputs: a drawing, the label, then the list */
+.input-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  line-height: 0;
+  margin-bottom: 0.35rem;
+}
+
+.input-head .section-label {
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* mind topic header */
+.mind-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mind-art {
+  color: var(--ink-2);
+  line-height: 0;
+}
+
+.mind-hero h1 {
+  margin: 0;
+}
+
+.sources-collapsed {
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
+}
+
+.sources-collapsed summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}

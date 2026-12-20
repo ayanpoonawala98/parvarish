@@ -44,6 +44,8 @@ export interface MindEntry {
   progress: string;
   sources: string[];
   basis?: 'judgement';
+  /** A short qualifier when one band has two entries under the same domain. */
+  tag?: string;
 }
 
 export interface MindStage {
@@ -235,6 +237,7 @@ export const mindStages: MindStage[] = [
       },
       {
         domain: 'thinking',
+        tag: 'Ginti',
         forming: 'Early number sense: one-to-one counting and comparing quantities.',
         why: 'Counting objects is what predicts later maths. Reciting numbers is not the same skill.',
         doToday: 'Count real things: five spoons, three rotis, two fewer biscuits.',

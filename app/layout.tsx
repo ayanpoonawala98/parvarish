@@ -6,6 +6,8 @@ import localFont from 'next/font/local';
 import { SiteNav } from '../components/SiteNav';
 import { Pwa } from '../components/Pwa';
 import { Reveal } from '../components/Reveal';
+import { Art } from '../components/art';
+import '../components/visual.css';
 
 // Self-hosted, so there is no third-party request and no layout shift: one
 // variable serif for headings, Noto Sans Devanagari for the Hindi interface.
@@ -68,39 +70,78 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <footer className="site-foot">
           <div className="wrap">
-            <ul className="foot-links">
+            <ul className="v-foot-grid">
               <li>
-                <Link href="/questions/">All questions</Link>
+                <Link href="/questions/">
+                  <Art name="question" size={22} />
+                  <span>Sawaal</span>
+                </Link>
               </li>
               <li>
-                <Link href="/ages/0-12m/">Age bands</Link>
+                <Link href="/ages/0-12m/">
+                  <Art name="baby" size={22} />
+                  <span>Umar</span>
+                </Link>
               </li>
               <li>
-                <Link href="/screen-time/">Screen time</Link>
+                <Link href="/screen-time/">
+                  <Art name="phone" size={22} />
+                  <span>Screen</span>
+                </Link>
               </li>
               <li>
-                <Link href="/sleep/">Sleep</Link>
+                <Link href="/sleep/">
+                  <Art name="moon" size={22} />
+                  <span>Neend</span>
+                </Link>
               </li>
               <li>
-                <Link href="/reading/">Reading</Link>
+                <Link href="/reading/">
+                  <Art name="book" size={22} />
+                  <span>Padhna</span>
+                </Link>
               </li>
               <li>
-                <Link href="/tools/">Tools</Link>
+                <Link href="/play/">
+                  <Art name="dice" size={22} />
+                  <span>Khel</span>
+                </Link>
               </li>
               <li>
-                <Link href="/ask/">Ask</Link>
+                <Link href="/tools/">
+                  <Art name="pencil" size={22} />
+                  <span>Tools</span>
+                </Link>
               </li>
               <li>
-                <Link href="/features/">100 features</Link>
+                <Link href="/ask/">
+                  <Art name="hand" size={22} />
+                  <span>Poochho</span>
+                </Link>
               </li>
               <li>
-                <Link href="/about/">How this works</Link>
+                <Link href="/features/">
+                  <Art name="star" size={22} />
+                  <span>Features</span>
+                </Link>
               </li>
               <li>
-                <Link href="/compare/">How this compares</Link>
+                <Link href="/sources/">
+                  <Art name="shield" size={22} />
+                  <span>Sources</span>
+                </Link>
               </li>
               <li>
-                <Link href="/sources/">Sources</Link>
+                <Link href="/about/">
+                  <Art name="mind" size={22} />
+                  <span>Kaise</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/compare/">
+                  <Art name="blocks" size={22} />
+                  <span>Tulna</span>
+                </Link>
               </li>
             </ul>
             <p className="small">

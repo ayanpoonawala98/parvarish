@@ -1,21 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { bands } from '@/content/bands';
 import { concerns } from '@/content/questions';
-import type { QA } from '@/content/types';
+import type { BandId, QA } from '@/content/types';
+import { Art, type ArtName } from './art';
+import './tiles.css';
+
+const bandArt: Record<string, ArtName> = {
+  '0-12m': 'baby',
+  '1-2y': 'toddler',
+  '2-4y': 'blocks',
+  '4-6y': 'ball',
+  '6-8y': 'book',
+  '8-10y': 'pencil',
+};
 
 export function QuestionsBrowser({ questions }: { questions: QA[] }) {
   const [query, setQuery] = useState('');
   const [concern, setConcern] = useState('all');
-  const [showTop, setShowTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 1200);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const [band, setBand] = useState<'all' | BandId>('all');
+  const [everything, setEverything] = useState(false);
 
   const tokens = useMemo(
     () => query.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((t) => t.length > 1),
@@ -24,98 +30,137 @@ export function QuestionsBrowser({ questions }: { questions: QA[] }) {
 
   const filtered = useMemo(() => {
     return questions.filter((q) => {
+      if (band !== 'all' && !q.bands.includes(band)) return false;
       if (concern !== 'all' && !q.concerns.includes(concern as never)) return false;
       if (!tokens.length) return true;
       const hay = `${q.question} ${q.short} ${q.keywords.join(' ')}`.toLowerCase();
       return tokens.every((t) => hay.includes(t));
     });
-  }, [questions, concern, tokens]);
+  }, [questions, band, concern, tokens]);
+
+  // Nothing listed until a parent picks something: age, concern, or a word.
+  const picked = band !== 'all' || concern !== 'all' || tokens.length > 0 || everything;
 
   return (
     <div>
-      <div className="sticky-filters">
-        <div className="search-field">
-          <input
-            className="search-input"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search all answers"
-            aria-label="Search all answers"
-          />
-          {query && (
-            <button className="search-clear" type="button" onClick={() => setQuery('')} aria-label="Clear search">
-              ✕
-            </button>
-          )}
-        </div>
-        <details className="no-print" style={{ marginTop: '0.5rem' }}>
-          <summary className="chip" style={{ cursor: 'pointer', display: 'inline-flex', minHeight: '44px', alignItems: 'center' }}>
-            Filter by concern{concern !== 'all' ? `: ${concerns.find((c) => c.id === concern)?.label ?? ''}` : ''}
-          </summary>
-        <div className="chip-row" style={{ marginTop: '0.5rem' }}>
-          <button
-            type="button"
-            className={`chip${concern === 'all' ? ' on' : ''}`}
-            onClick={() => setConcern('all')}
-          >
-            Any concern
+      <div className="search-field">
+        <input
+          className="search-input"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Type a word"
+          aria-label="Search all answers"
+        />
+        {query && (
+          <button className="search-clear" type="button" onClick={() => setQuery('')} aria-label="Clear search">
+            ✕
           </button>
-          {concerns.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`chip${concern === c.id ? ' on' : ''}`}
-              onClick={() => setConcern(c.id)}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-        </details>
+        )}
       </div>
 
-      <p className="small muted" style={{ margin: '0.7rem 0 0' }}>
-        {filtered.length} {filtered.length === 1 ? 'answer' : 'answers'}
-        {concern !== 'all' ? ` · ${concerns.find((c) => c.id === concern)?.label}` : ''}
-      </p>
+      <div className="tile-grid picker-grid">
+        <button
+          type="button"
+          className={`tile${band === 'all' && everything ? ' on' : ''}`}
+          onClick={() => {
+            setBand('all');
+            setEverything(true);
+          }}
+        >
+          <span className="tile-art" aria-hidden="true">
+            <Art name="star" size={40} />
+          </span>
+          <span className="tile-label">Any age</span>
+        </button>
+        {bands.map((b) => (
+          <button
+            key={b.id}
+            type="button"
+            className={`tile${band === b.id ? ' on' : ''}`}
+            onClick={() => setBand(b.id)}
+          >
+            <span className="tile-art" aria-hidden="true">
+              <Art name={bandArt[b.id] ?? 'child'} size={40} />
+            </span>
+            <span className="tile-label">{b.label}</span>
+          </button>
+        ))}
+      </div>
 
-      {filtered.length === 0 && (
+      <div className="chip-row" style={{ marginTop: '1rem' }}>
+        <button
+          type="button"
+          className={`chip${concern === 'all' ? ' on' : ''}`}
+          onClick={() => setConcern('all')}
+        >
+          Any concern
+        </button>
+        {concerns.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            className={`chip${concern === c.id ? ' on' : ''}`}
+            onClick={() => setConcern(c.id)}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      {!picked ? (
+        <button
+          type="button"
+          className="chip"
+          style={{ marginTop: '1rem' }}
+          onClick={() => setEverything(true)}
+        >
+          Everything · {questions.length} answers
+        </button>
+      ) : (
+        <p className="small muted" style={{ margin: '0.9rem 0 0' }}>
+          {filtered.length} {filtered.length === 1 ? 'answer' : 'answers'}
+          {band !== 'all' ? ` · ${bands.find((b) => b.id === band)?.label}` : ''}
+          {concern !== 'all' ? ` · ${concerns.find((c) => c.id === concern)?.label}` : ''}
+        </p>
+      )}
+
+      {picked && filtered.length === 0 && (
         <div className="card" style={{ marginTop: '1rem' }}>
           <p className="mb0">
-            Nothing matched. <button className="chip" type="button" onClick={() => { setQuery(''); setConcern('all'); }}>Clear the filter</button>
+            Nothing matched.{' '}
+            <button
+              className="chip"
+              type="button"
+              onClick={() => {
+                setQuery('');
+                setConcern('all');
+                setBand('all');
+              }}
+            >
+              Clear
+            </button>
           </p>
         </div>
       )}
 
-      {bands.map((b) => {
-        const list = filtered.filter((q) => q.bands.includes(b.id));
-        if (!list.length) return null;
-        return (
-          <section className="mt3" key={b.id} id={b.id}>
-            <h2 style={{ position: 'sticky', top: '0px', background: 'var(--paper)', padding: '0.3rem 0', zIndex: 20 }}>
-              <Link href={`/ages/${b.id}/`}>{b.label}</Link>{' '}
-              <span className="small muted">· {list.length}</span>
-            </h2>
-            <ul className="clean">
-              {list.map((q) => (
-                <li key={q.slug}>
-                  <Link href={`/questions/${q.slug}/`}>
-                    <strong style={{ color: 'var(--ink)' }}>{q.question}</strong>
-                    <div className="small muted">{q.short}</div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
-
-      {showTop && (
-        <a className="backtotop no-print" href="#main">
-          Back to top
-        </a>
-      )}
+      {picked &&
+        bands.map((b) => {
+          const list = filtered.filter((q) => q.bands.includes(b.id));
+          if (!list.length) return null;
+          return (
+            <section className="mt3" key={b.id} id={b.id}>
+              <h2>{b.label}</h2>
+              <ul className="clean">
+                {list.map((q) => (
+                  <li key={q.slug}>
+                    <Link href={`/questions/${q.slug}/`}>{q.question}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
     </div>
   );
 }

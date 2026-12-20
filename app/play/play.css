@@ -20,14 +20,22 @@
   gap: 0.6rem;
   padding: 0.1rem 0.2rem 0.7rem;
 }
-.play-exit { font-size: 0.85rem; text-decoration: none; color: var(--ink-2); }
+.play-exit {
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+}
 .play-exit:hover { color: var(--accent); }
 .play-switches { display: flex; gap: 0.4rem; }
 .play-switch {
   font: inherit;
   font-size: 0.78rem;
-  padding: 0.35rem 0.6rem;
-  min-height: 34px;
+  padding: 0.35rem 0.75rem;
+  min-height: 44px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--paper-2);

@@ -8,6 +8,7 @@ export type SourceKind =
   | 'development-milestones'
   | 'education-policy'
   | 'market-catalogue'
+  | 'peer-reviewed'
   | 'competitor';
 
 export interface Source {

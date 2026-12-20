@@ -5,8 +5,24 @@ import { useEffect, useMemo, useState } from 'react';
 import { bands } from '@/content/bands';
 import { games } from '@/content/games';
 import { learning } from '@/content/learning';
-import { allQuestions } from '@/content/questions';
+import { allQuestions, concerns } from '@/content/questions';
+import { Art, type ArtName } from './art';
 import type { BandId } from '@/content/types';
+
+const BAND_ART: Record<string, ArtName> = {
+  '0-12m': 'baby',
+  '1-2y': 'toddler',
+  '2-4y': 'blocks',
+  '4-6y': 'ball',
+  '6-8y': 'book',
+  '8-10y': 'pencil',
+};
+
+const KIND_HINDI: Record<string, string> = {
+  Answer: 'Sawaal',
+  Do: 'Karo',
+  Play: 'Khelo',
+};
 
 const BAND_KEY = 'parvarish.band.v1';
 const DONE_KEY = 'parvarish.today.v1';
@@ -73,46 +89,54 @@ export function TodayPanel() {
   const toggle = (id: string) =>
     setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
 
+  const concernLabel = (id: string) => concerns.find((c) => c.id === id)?.label ?? 'Answer';
+
   const items = [
     picks.q && {
       id: `q-${picks.q.slug}`,
-      kind: 'Read',
+      art: 'question' as ArtName,
+      kind: 'Answer',
       minutes: '3 min',
-      title: picks.q.question,
-      sub: picks.q.short,
+      label: concernLabel(picks.q.concerns[0]),
       href: `/questions/${picks.q.slug}/`,
     },
     picks.l && {
       id: `l-${picks.l.id}`,
+      art: 'hand' as ArtName,
       kind: 'Do',
       minutes: '10 min',
-      title: picks.l.skill,
-      sub: picks.l.howToHelp,
+      label: picks.l.skill,
       href: `/ages/${band}/`,
     },
     picks.g && {
       id: `g-${picks.g.id}`,
+      art: 'dice' as ArtName,
       kind: 'Play',
       minutes: picks.g.minutes.split(',')[0],
-      title: picks.g.title,
-      sub: picks.g.develops,
+      label: picks.g.title,
       href: `/games/${picks.g.id}/`,
     },
-  ].filter(Boolean) as { id: string; kind: string; minutes: string; title: string; sub: string; href: string }[];
+  ].filter(Boolean) as { id: string; art: ArtName; kind: string; minutes: string; label: string; href: string }[];
 
   const allDone = items.length > 0 && items.every((i) => done.includes(i.id));
 
   return (
     <div>
-      <div className="chip-row" style={{ marginBottom: '1rem' }}>
+      <div className="v-rail" role="group" aria-label="Age" style={{ marginBottom: '1rem' }}>
         {bands.map((b) => (
           <button
             key={b.id}
             type="button"
-            className={`chip${band === b.id ? ' on' : ''}`}
+            className={`v-rail-item${band === b.id ? ' on' : ''}`}
+            aria-pressed={band === b.id}
             onClick={() => setBand(b.id)}
           >
-            {b.label}
+            <span className="v-rail-art">
+              <Art name={BAND_ART[b.id] ?? 'child'} size={24} />
+            </span>
+            <span className="v-rail-label">
+              {b.label.replace(' years', 'y').replace(' months', 'm').replace(' to ', '–')}
+            </span>
           </button>
         ))}
       </div>
@@ -121,47 +145,36 @@ export function TodayPanel() {
         {items.map((item, i) => {
           const isDone = done.includes(item.id);
           return (
-            <li key={item.id} className="card" style={{ marginBottom: '0.8rem', opacity: isDone ? 0.65 : 1 }}>
-              <div style={{ display: 'flex', gap: '0.9rem', alignItems: 'flex-start' }}>
-                <button
-                  type="button"
-                  aria-label={isDone ? `Mark ${item.title} not done` : `Mark ${item.title} done`}
-                  onClick={() => toggle(item.id)}
-                  style={{
-                    flex: '0 0 auto',
-                    width: '2rem',
-                    height: '2rem',
-                    borderRadius: '999px',
-                    border: '1px solid var(--line)',
-                    background: isDone ? 'var(--green)' : 'var(--paper)',
-                    color: isDone ? '#fff' : 'var(--muted)',
-                    cursor: 'pointer',
-                    fontWeight: 700,
-                  }}
-                >
-                  {isDone ? '✓' : i + 1}
-                </button>
-                <div>
-                  <span className="tag">
-                    {item.kind} · {item.minutes}
-                  </span>
-                  <h3 style={{ margin: '0.35rem 0 0.2rem', textDecoration: isDone ? 'line-through' : 'none' }}>
-                    <Link href={item.href}>{item.title}</Link>
-                  </h3>
-                  <p className="small muted mb0">{item.sub}</p>
-                </div>
-              </div>
+            <li key={item.id} className="today-card" style={{ opacity: isDone ? 0.65 : 1 }}>
+              <button
+                type="button"
+                aria-label={isDone ? `Mark ${item.label} not done` : `Mark ${item.label} done`}
+                onClick={() => toggle(item.id)}
+                className={`today-tick${isDone ? ' on' : ''}`}
+              >
+                {isDone ? '✓' : i + 1}
+              </button>
+              <span className="today-art" aria-hidden="true">
+                <Art name={item.art} size={34} />
+              </span>
+              <span className="today-body">
+                <Link href={item.href} className="today-label" style={{ textDecoration: isDone ? 'line-through' : 'none' }}>
+                  {item.label}
+                </Link>
+                <span className="today-tag">
+                  {KIND_HINDI[item.kind] ?? item.kind} · {item.minutes}
+                </span>
+              </span>
             </li>
           );
         })}
       </ol>
 
-      <div className="card" style={{ background: 'var(--paper-2)' }}>
-        <strong>{allDone ? 'All three done for today.' : `${done.filter((d) => items.some((i) => i.id === d)).length} of ${items.length} done.`}</strong>
-        <p className="small muted mb0" style={{ marginTop: '0.3rem' }}>
-          Ticks are saved on this device only. <Link href="/milestones/">Milestones</Link> ·{' '}
-          <Link href={`/ages/${band}/`}>Everything for this age</Link>
-        </p>
+      <div className="today-foot">
+        <strong>{allDone ? 'All three done.' : `${done.filter((d) => items.some((i) => i.id === d)).length} of ${items.length} done.`}</strong>
+        <span className="today-foot-links">
+          <Link href="/milestones/">Milestones</Link> · <Link href={`/ages/${band}/`}>This age</Link>
+        </span>
       </div>
     </div>
   );

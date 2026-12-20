@@ -1,19 +1,23 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Lesson } from '../content/lessons';
+import { LessonScene } from './lessons/scenes';
 import './cartoons.css';
 
 /**
- * A lesson made in the page: SVG, CSS animation, captions on by default. No
- * video file, no third party, nothing downloaded. If the reader asks for
- * reduced motion the scene holds still and the captions do the teaching.
+ * Plays one lesson. The scene is redrawn from the clock on every frame, so the
+ * picture really moves: the ball travels, arms swing, beads drop.
+ *
+ * If the reader asks for reduced motion the clock hands over to a stepped
+ * version, one held pose at a time, so the lesson is still shown rather than
+ * described.
  */
 export function LessonPlayer({ lesson }: { lesson: Lesson }) {
-  const [playing, setPlaying] = useState(false);
-  const [elapsed, setElapsed] = useState(0);
+  const [t, setT] = useState(0);
+  const [playing, setPlaying] = useState(true);
   const [calm, setCalm] = useState(false);
-  const timer = useRef<number | null>(null);
+  const tRef = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,121 +28,106 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
-    timer.current = window.setInterval(() => {
-      setElapsed((e) => {
-        const next = e + 0.2;
-        if (next >= lesson.seconds) {
-          setPlaying(false);
-          return lesson.seconds;
-        }
-        return next;
-      });
-    }, 200);
-    return () => {
-      if (timer.current) window.clearInterval(timer.current);
+    if (!playing || calm) return;
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.06, (now - last) / 1000);
+      last = now;
+      tRef.current += dt;
+      if (tRef.current >= lesson.seconds) {
+        tRef.current = lesson.seconds;
+        setT(lesson.seconds);
+        setPlaying(false);
+        return;
+      }
+      setT(tRef.current);
+      raf = requestAnimationFrame(tick);
     };
-  }, [playing, lesson.seconds]);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, calm, lesson.seconds]);
 
-  const captionIndex = useMemo(() => {
-    let idx = 0;
-    lesson.captions.forEach((c, i) => {
-      if (elapsed >= c.t) idx = i;
-    });
-    return idx;
-  }, [elapsed, lesson.captions]);
+  useEffect(() => {
+    if (!playing || !calm) return;
+    const step = lesson.seconds / lesson.steps;
+    const id = window.setInterval(() => {
+      const next = Math.min(lesson.seconds, (Math.floor(tRef.current / step + 1e-6) + 1) * step);
+      tRef.current = next;
+      setT(next);
+      if (next >= lesson.seconds) setPlaying(false);
+    }, 1600);
+    return () => window.clearInterval(id);
+  }, [playing, calm, lesson.seconds, lesson.steps]);
 
-  const sceneStyle = {
-    animationPlayState: playing && !calm ? ('running' as const) : ('paused' as const),
-  };
+  const ended = t >= lesson.seconds - 0.02;
 
   function toggle() {
-    if (elapsed >= lesson.seconds) {
-      setElapsed(0);
-      setPlaying(true);
+    if (playing) {
+      setPlaying(false);
       return;
     }
-    setPlaying((p) => !p);
+    if (ended) {
+      tRef.current = 0;
+      setT(0);
+    }
+    setPlaying(true);
   }
 
-  function step() {
-    const next = lesson.captions.find((c) => c.t > elapsed + 0.01);
-    setElapsed(next ? next.t : lesson.seconds);
+  function nextStep() {
+    const step = lesson.seconds / lesson.steps;
+    const next = Math.min(lesson.seconds, (Math.floor(tRef.current / step + 1e-6) + 1) * step);
+    tRef.current = next;
+    setT(next);
   }
 
-  const progress = Math.min(100, Math.round((elapsed / lesson.seconds) * 100));
+  const progress = Math.min(100, Math.round((t / lesson.seconds) * 100));
 
   return (
     <div className="lesson">
-      <div className={`lesson-stage scene-${lesson.scene}${calm ? ' is-calm' : ''}`} style={sceneStyle} aria-hidden="true">
-        {lesson.scene === 'turn' ? (
-          <svg viewBox="0 0 320 180" className="lesson-svg">
-            <circle className="head head-a" cx="70" cy="70" r="26" />
-            <circle className="eye" cx="62" cy="66" r="3" />
-            <circle className="eye" cx="78" cy="66" r="3" />
-            <circle className="head head-b" cx="250" cy="70" r="26" />
-            <circle className="eye" cx="242" cy="66" r="3" />
-            <circle className="eye" cx="258" cy="66" r="3" />
-            <circle className="ball" cx="70" cy="130" r="10" />
-            <text className="label" x="70" y="168" textAnchor="middle">Meera</text>
-            <text className="label" x="250" y="168" textAnchor="middle">Aarav</text>
-          </svg>
-        ) : null}
-
-        {lesson.scene === 'sequence' ? (
-          <svg viewBox="0 0 320 180" className="lesson-svg">
-            <rect className="panel panel-1" x="20" y="40" width="80" height="80" rx="12" />
-            <rect className="panel panel-2" x="120" y="40" width="80" height="80" rx="12" />
-            <rect className="panel panel-3" x="220" y="40" width="80" height="80" rx="12" />
-            <text className="label" x="60" y="86" textAnchor="middle">wash</text>
-            <text className="label" x="160" y="86" textAnchor="middle">eat</text>
-            <text className="label" x="260" y="86" textAnchor="middle">wipe</text>
-            <text className="label small-label" x="160" y="150" textAnchor="middle">first · then · last</text>
-          </svg>
-        ) : null}
-
-        {lesson.scene === 'loop' ? (
-          <svg viewBox="0 0 320 180" className="lesson-svg">
-            <rect className="path" x="60" y="30" width="200" height="120" rx="14" />
-            <circle className="robot" cx="60" cy="30" r="10" />
-            <text className="label small-label" x="160" y="172" textAnchor="middle">repeat 4 × (forward, turn)</text>
-          </svg>
-        ) : null}
-
-        {lesson.scene === 'pattern' ? (
-          <svg viewBox="0 0 320 180" className="lesson-svg">
-            <circle className="bead bead-1" cx="60" cy="90" r="18" />
-            <circle className="bead bead-2" cx="110" cy="90" r="18" />
-            <circle className="bead bead-3" cx="160" cy="90" r="18" />
-            <circle className="bead bead-4" cx="210" cy="90" r="18" />
-            <circle className="bead bead-5" cx="260" cy="90" r="18" />
-            <text className="label small-label" x="160" y="150" textAnchor="middle">red · blue · red · blue · ?</text>
-          </svg>
-        ) : null}
+      <div className="lesson-stage">
+        <LessonScene scene={lesson.scene} t={t} />
       </div>
 
-      <div className="lesson-caption" aria-live="polite">
-        {lesson.captions[captionIndex]?.text}
-      </div>
+      <div className="lesson-controls">
+        <button
+          type="button"
+          className="lesson-btn"
+          onClick={toggle}
+          aria-label={playing ? 'Pause' : ended ? 'Play again' : 'Play'}
+        >
+          {playing ? (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1.4" fill="currentColor" />
+              <rect x="14" y="5" width="4" height="14" rx="1.4" fill="currentColor" />
+            </svg>
+          ) : ended ? (
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M12 1.5 8.6 5 12 8.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M8 5.2 19 12 8 18.8Z" fill="currentColor" />
+            </svg>
+          )}
+        </button>
 
-      <div className="lesson-bar">
-        <button className="btn" type="button" onClick={toggle}>
-          {playing ? 'Pause' : elapsed >= lesson.seconds ? 'Play again' : 'Play'}
-        </button>
-        <button className="btn ghost" type="button" onClick={step}>
-          Next line
-        </button>
-        <span className="lesson-progress" aria-hidden="true">
+        {calm ? (
+          <button type="button" className="lesson-btn ghost" onClick={nextStep} aria-label="Next step">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M8 5.2 19 12 8 18.8Z" fill="currentColor" opacity="0.55" />
+              <rect x="19" y="5" width="2.6" height="14" rx="1.2" fill="currentColor" />
+            </svg>
+          </button>
+        ) : null}
+
+        <span className="lesson-track" aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
         </span>
-        <span className="small muted">{Math.round(elapsed)}s / {lesson.seconds}s</span>
       </div>
 
-      {calm ? (
-        <p className="small muted mb0">
-          Reduced motion is on, so the picture stays still and the captions carry the lesson.
-        </p>
-      ) : null}
+      <p className="sr-only">{lesson.alt}</p>
     </div>
   );
 }

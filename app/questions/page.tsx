@@ -10,10 +10,7 @@ export default function QuestionsPage() {
   return (
     <div className="wrap">
       <section className="hero">
-        <h1>All questions</h1>
-        <p className="lead">
-          {allQuestions.length} answers, each with the source it came from. Search, or filter by concern.
-        </p>
+        <h1>Answers</h1>
       </section>
       <QuestionsBrowser questions={allQuestions} />
     </div>

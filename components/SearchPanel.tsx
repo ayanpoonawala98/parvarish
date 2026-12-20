@@ -46,7 +46,7 @@ function score(q: QA, tokens: string[]): number {
   return s;
 }
 
-export function SearchPanel({
+export function SearchPanel({ compact = false,
   initialBand = 'all',
   initialConcern = 'all',
   showConcernChips = false,
@@ -56,6 +56,7 @@ export function SearchPanel({
   initialConcern?: string;
   showConcernChips?: boolean;
   placeholder?: string;
+  compact?: boolean;
 }) {
   const [query, setQuery] = useState('');
   const [band, setBand] = useState(initialBand);
@@ -165,7 +166,7 @@ export function SearchPanel({
         )}
       </div>
 
-      <div className="results" aria-live="polite">
+      <div className="results" aria-live="polite" style={compact && query.trim().length === 0 ? { display: 'none' } : undefined}>
         <div className="results-head">
           <span className="count">
             {results.total} {results.total === 1 ? 'answer' : 'answers'}
