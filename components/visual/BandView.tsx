@@ -151,7 +151,10 @@ export function BandView({ bandId }: { bandId: string }) {
               <Art name={domainArt[e.domain] ?? 'mind'} size={34} />
             </span>
             <span className="v-label">
-              <strong>{domainHindi[e.domain] ?? e.domain}</strong>
+              <strong>
+                {domainHindi[e.domain] ?? e.domain}
+                {e.tag ? ` · ${e.tag}` : ''}
+              </strong>
               <span className="v-en">{domainLabels[e.domain]}</span>
             </span>
             <span className="v-line">{teaser(e.forming)}</span>
