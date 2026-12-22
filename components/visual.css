@@ -286,16 +286,7 @@
   padding-right: 0.4rem;
 }
 
-.v-line::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1.6rem;
-  height: 1.4em;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--card) 90%);
-  pointer-events: none;
-}
+
 
 .v-card.v-open .v-line {
   display: none;

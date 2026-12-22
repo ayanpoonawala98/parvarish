@@ -9,6 +9,7 @@ import { bands } from '../../../content/bands';
 import { SourceRefs } from '../../../components/SourceRefs';
 import { Art, type ArtName } from '../../../components/art';
 import { VGroup, type VEntry } from '../../../components/visual/VGroup';
+import { firstSentence, teaser } from '../../../components/visual/labels';
 import '../../../components/visual.css';
 
 const topicArt: Record<string, ArtName> = {
@@ -41,22 +42,6 @@ const bandArt: Record<string, ArtName> = {
   '6-8y': 'book',
   '8-10y': 'pencil',
 };
-
-function firstSentence(s: string) {
-  const t = (s || '').trim();
-  const m = t.match(/^(.+?[.!?])(\s|$)/);
-  return (m ? m[1] : t).trim();
-}
-
-/** A teaser that ends on a real word: the first sentence, cut at a word
-    boundary if it is too long for two lines on a phone. No ellipsis. */
-function teaser(s: string, max = 78) {
-  const first = firstSentence(s);
-  if (first.length <= max) return first;
-  const cut = first.slice(0, max);
-  const stop = cut.lastIndexOf(' ');
-  return (stop > 40 ? cut.slice(0, stop) : cut).replace(/[,;:]$/, '');
-}
 
 export function generateStaticParams() {
   return mindTopics.map((t) => ({ topic: t.id }));

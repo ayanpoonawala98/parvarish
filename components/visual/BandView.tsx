@@ -19,6 +19,7 @@ import { SourceRefs } from '../SourceRefs';
 import { SearchPanel } from '../SearchPanel';
 import { Art, type ArtName } from '../art';
 import { VGroup, type VEntry } from './VGroup';
+import { firstSentence, teaser } from './labels';
 import '../visual.css';
 
 const bandArt: Record<string, ArtName> = {
@@ -75,23 +76,6 @@ const inputHindi: Record<string, string> = {
   nutrition: 'Khana',
   coregulation: 'Saath',
 };
-
-/** The first full sentence, so a line always ends on a real word. */
-function firstSentence(s: string) {
-  const t = (s || '').trim();
-  const m = t.match(/^(.+?[.!?])(\s|$)/);
-  return (m ? m[1] : t).trim();
-}
-
-/** A teaser that ends on a real word: the first sentence, cut at a word
-    boundary if it is too long for two lines on a phone. No ellipsis. */
-function teaser(s: string, max = 78) {
-  const first = firstSentence(s);
-  if (first.length <= max) return first;
-  const cut = first.slice(0, max);
-  const stop = cut.lastIndexOf(' ');
-  return (stop > 40 ? cut.slice(0, stop) : cut).replace(/[,;:]$/, '');
-}
 
 function Rows({ rows }: { rows: { k: string; v: string }[] }) {
   return (
