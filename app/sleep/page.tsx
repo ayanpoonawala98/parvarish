@@ -1,5 +1,12 @@
+// Sleep as tiles: the range for each age with the detail behind a tap, then the
+// routine, the warning signs, and safe sleep for the first year.
+
 import Link from 'next/link';
 import { SourceRefs } from '../../components/SourceRefs';
+import { Art } from '../../components/art';
+import { VGroup, type VEntry } from '../../components/visual/VGroup';
+import { firstSentence, teaser } from '../../components/visual/labels';
+import '../../components/visual.css';
 
 export const metadata = {
   title: 'Sleep by age, and how much is enough',
@@ -58,77 +65,119 @@ const sleepRows = [
   },
 ];
 
-export default function SleepPage() {
+const routine = [
+  'Same order every night: bath or wash, milk or water, book, bed.',
+  'Same time every night, within about half an hour, including weekends.',
+  'Lights low for the last 20 minutes, and screens off an hour before bed.',
+  'One warning before bed, then two acceptable choices (which book, which toy in the cot).',
+  'If the child gets up, return them calmly and silently, every time, the same way.',
+];
+
+const seeDoctor = [
+  'Loud snoring with pauses in breathing, or gasping in sleep.',
+  'A child who is still sleepy during the day despite enough hours in bed.',
+  'Night terrors that happen most nights, or sleep that is getting worse over months.',
+  'Falling asleep suddenly during the day, at school or during meals.',
+];
+
+const safeSleep = [
+  'On the back for every sleep.',
+  'A firm, flat surface with a fitted sheet.',
+  'Nothing soft in the sleep space: no pillow, no loose blanket, no bumper, no soft toy.',
+  'In your room for the first 6 months, in their own cot, not in your bed.',
+  'Stop swaddling as soon as your baby shows signs of rolling.',
+];
+
+function MarkList({ items, mark, tone }: { items: string[]; mark: string; tone: string }) {
   return (
-    <div className="wrap">
-      <section className="hero">
-        <h1>Sleep, by age</h1>
-        <p className="lead">
-          Sleep is where growth, learning and behaviour are built. The ranges below come from three
-          bodies, and they do not always agree, so the disagreements are shown rather than averaged.
+    <ul className={`v-marks ${tone}`}>
+      {items.map((x) => (
+        <li key={x}>
+          <span className="m" aria-hidden="true">
+            {mark}
+          </span>
+          <span>{x}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function SleepPage() {
+  const rows: VEntry[] = sleepRows.map((r) => ({
+    key: r.age,
+    face: (
+      <>
+        <span className="v-art">
+          <Art name="moon" size={30} />
+        </span>
+        <span className="v-label">
+          <strong>{r.age}</strong>
+          <span className="v-en">{r.hours}</span>
+        </span>
+        <span className="v-line">{teaser(r.detail)}</span>
+      </>
+    ),
+    body: (
+      <>
+        <p>{r.detail}</p>
+        <SourceRefs ids={r.sources} heading="Sources" collapsed />
+      </>
+    ),
+  }));
+
+  return (
+    <div className="wrap visual">
+      <header className="v-head">
+        <span className="v-head-art" aria-hidden="true">
+          <Art name="moon" size={52} />
+        </span>
+        <h1>Neend</h1>
+        <p className="v-sub">
+          Sleep by age. The ranges come from three bodies and they do not always agree, so the
+          disagreements are shown rather than averaged.
+        </p>
+      </header>
+
+      <section className="v-block">
+        <h2>
+          Kitni neend
+          <span className="v-h2en">How much sleep, by age</span>
+        </h2>
+        <VGroup entries={rows} />
+        <SourceRefs
+          ids={['nhs-sleep-patterns', 'nhs-healthy-sleep', 'aasm-sleep', 'iap-screen', 'aap-sleep']}
+          collapsed
+        />
+      </section>
+
+      <section className="v-block">
+        <h2>
+          Routine
+          <span className="v-h2en">What the routine looks like</span>
+        </h2>
+        <MarkList items={routine} mark="✓" tone="v-marks-yes" />
+      </section>
+
+      <section className="v-block">
+        <h2>
+          Doctor kab
+          <span className="v-h2en">When sleep needs a doctor</span>
+        </h2>
+        <MarkList items={seeDoctor} mark="!" tone="v-marks-no" />
+        <p className="small muted" style={{ marginTop: '0.6rem' }}>
+          Sleep problems are also one of the first things to check when a child is struggling at school.{' '}
+          <Link href="/questions/attention-class/">See the attention question</Link>.
         </p>
       </section>
 
-      <div className="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Age</th>
-              <th>How much</th>
-              <th>What that means</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sleepRows.map((r) => (
-              <tr key={r.age}>
-                <td>
-                  <strong>{r.age}</strong>
-                </td>
-                <td>{r.hours}</td>
-                <td className="small">{r.detail}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <SourceRefs ids={['nhs-sleep-patterns', 'nhs-healthy-sleep', 'aasm-sleep', 'iap-screen', 'aap-sleep']} />
-
-      <section className="mt3 grid two">
-        <div className="card">
-          <h2>What the routine looks like</h2>
-          <ul className="tick">
-            <li>Same order every night: bath or wash, milk or water, book, bed.</li>
-            <li>Same time every night, within about half an hour, including weekends.</li>
-            <li>Lights low for the last 20 minutes, and screens off an hour before bed.</li>
-            <li>One warning before bed, then two acceptable choices (which book, which toy in the cot).</li>
-            <li>If the child gets up, return them calmly and silently, every time, the same way.</li>
-          </ul>
-        </div>
-        <div className="card">
-          <h2>When sleep needs a doctor</h2>
-          <ul className="tick">
-            <li>Loud snoring with pauses in breathing, or gasping in sleep.</li>
-            <li>A child who is still sleepy during the day despite enough hours in bed.</li>
-            <li>Night terrors that happen most nights, or sleep that is getting worse over months.</li>
-            <li>Falling asleep suddenly during the day, at school or during meals.</li>
-          </ul>
-          <p className="small muted mb0">
-            Sleep problems are also one of the first things to check when a child is struggling at
-            school. <Link href="/questions/attention-class/">See the attention question</Link>.
-          </p>
-        </div>
-      </section>
-
-      <section className="mt3">
-        <h2>Safe sleep, for the first year</h2>
-        <ul className="tick">
-          <li>On the back for every sleep.</li>
-          <li>A firm, flat surface with a fitted sheet.</li>
-          <li>Nothing soft in the sleep space: no pillow, no loose blanket, no bumper, no soft toy.</li>
-          <li>In your room for the first 6 months, in their own cot, not in your bed.</li>
-          <li>Stop swaddling as soon as your baby shows signs of rolling.</li>
-        </ul>
-        <SourceRefs ids={['aap-safesleep']} />
+      <section className="v-block">
+        <h2>
+          Safe sleep
+          <span className="v-h2en">Safe sleep, for the first year</span>
+        </h2>
+        <MarkList items={safeSleep} mark="✓" tone="v-marks-yes" />
+        <SourceRefs ids={['aap-safesleep']} collapsed />
       </section>
     </div>
   );
