@@ -860,6 +860,7 @@ button.tile {
 /* A folded sources line has to look like a control, not a heading with nothing
    under it: a count and a chevron, so it is obvious the lines are inside. */
 .sources-count {
+  flex: 0 0 auto;
   font-size: 0.7rem;
   letter-spacing: 0;
   padding: 0.05rem 0.4rem;
