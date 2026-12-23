@@ -16,7 +16,9 @@ export function SourceRefs({
   if (collapsed) {
     return (
       <details className="sources sources-collapsed">
-        <summary>{heading}</summary>
+        <summary>
+          {heading} <span className="sources-count">{list.length}</span>
+        </summary>
         <ol>
           {list.map((s) => (
             <li key={s!.id}>

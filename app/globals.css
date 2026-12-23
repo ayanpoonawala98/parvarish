@@ -854,4 +854,28 @@ button.tile {
   min-height: 44px;
   display: flex;
   align-items: center;
+  gap: 0.4rem;
+}
+
+/* A folded sources line has to look like a control, not a heading with nothing
+   under it: a count and a chevron, so it is obvious the lines are inside. */
+.sources-count {
+  font-size: 0.7rem;
+  letter-spacing: 0;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.sources-collapsed summary::after {
+  content: '⌄';
+  font-size: 0.95rem;
+  line-height: 1;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.sources-collapsed[open] summary::after {
+  content: '⌃';
 }
