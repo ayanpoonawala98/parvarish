@@ -121,12 +121,9 @@
 }
 
 .v-card summary {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.2rem 0.55rem;
   cursor: pointer;
   list-style: none;
-  min-height: 44px;
+  min-height: 36px;
 }
 
 .v-card summary::-webkit-details-marker,
