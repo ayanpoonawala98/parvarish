@@ -274,13 +274,17 @@
   min-height: 0;
 }
 
-/* teasers run to two lines and fade out rather than clipping mid-word */
+/* teasers run to two lines and end in an ellipsis, so a cut line always reads
+   as a preview and never as a word that stops for no reason */
 .v-line {
   position: relative;
-  display: block;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   max-height: 2.75em;
   overflow: hidden;
   padding-right: 0.4rem;
+  text-overflow: ellipsis;
 }
 
 
