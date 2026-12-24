@@ -31,6 +31,7 @@ export default function HomePage() {
           <Tile href="/play/" art="dice" label="Games" />
           <Tile href="/learn/" art="pencil" label="Skills" />
           <Tile href="/cartoons/" art="star" label="Lessons" />
+          <Tile href="/milestones/" art="hand" label="Milestones" />
           <Tile href="/questions/" art="question" label="Answers" />
         </TileGrid>
       </section>
@@ -41,6 +42,7 @@ export default function HomePage() {
 
       <section aria-label="More" style={{ marginTop: '1.6rem' }}>
         <TileGrid>
+          <Tile href="/products/" art="ball" label="Products" />
           <Tile href="/sources/" art="book" label="Sources" />
           <Tile href="/features/" art="shield" label={`${featureSummary.built} features`} />
           <Tile href="/compare/" art="star" label="Compare" />
