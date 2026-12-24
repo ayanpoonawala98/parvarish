@@ -96,7 +96,8 @@ export function firstSentence(s: string) {
 /** A tile face that reads as a finished thought: the first sentence when it
     fits, otherwise the last complete clause before the limit, otherwise a word
     cut marked with an ellipsis so it is visibly a preview. Never ends on a
-    preposition or a conjunction. */
+    preposition or a conjunction, and a shortened line always carries the
+    ellipsis, so a cut can never pass for a finished sentence. */
 const DANGLING = new Set([
   'to', 'on', 'of', 'in', 'at', 'for', 'and', 'or', 'with', 'by', 'from', 'as',
   'that', 'which', 'the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'but',
@@ -108,7 +109,7 @@ export function teaser(s: string, max = 84) {
   if (first.length <= max) return first;
   const cut = first.slice(0, max);
   const comma = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf('; '), cut.lastIndexOf(': '));
-  if (comma >= 24) return cut.slice(0, comma).replace(/[,;:]$/, '');
+  if (comma >= 24) return `${cut.slice(0, comma).replace(/[,;:]$/, '')} …`;
   let words = cut.slice(0, cut.lastIndexOf(' ')).split(' ');
   while (words.length && DANGLING.has(words[words.length - 1].toLowerCase())) words.pop();
   return `${words.join(' ')} …`;
