@@ -37,6 +37,14 @@ const categoryArt: Record<string, ArtName> = {
 
 const rupee = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
+// The catalogue date as a parent reads it, not an ISO stamp.
+const prettyDate = (iso: string) =>
+  new Date(`${iso}T00:00:00`).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+
 export default function ProductsPage() {
   return (
     <div className="wrap visual">
@@ -100,11 +108,12 @@ export default function ProductsPage() {
                 <div className="v-row">
                   <dt>Daam</dt>
                   <dd>
-                    {rupee(p.priceInr)}
-                    {p.priceBasis === 'verified'
-                      ? ' read from the catalogue'
-                      : ' as a market range'}{' '}
-                    on {p.checkedOn}. {p.priceNote}
+                    {rupee(p.priceInr)} ·{' '}
+                    {p.priceBasis === 'verified' ? 'read from the catalogue' : 'market range'} on{' '}
+                    {prettyDate(p.checkedOn)}
+                    <span className="v-muted" style={{ display: 'block', marginTop: '0.25rem' }}>
+                      {p.priceNote}
+                    </span>
                   </dd>
                 </div>
                 <div className="v-row">

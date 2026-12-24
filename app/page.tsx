@@ -31,7 +31,7 @@ export default function HomePage() {
           <Tile href="/play/" art="dice" label="Games" />
           <Tile href="/learn/" art="pencil" label="Skills" />
           <Tile href="/cartoons/" art="star" label="Lessons" />
-          <Tile href="/milestones/" art="hand" label="Milestones" />
+          <Tile href="/milestones/" art="shoe" label="Milestones" />
           <Tile href="/questions/" art="question" label="Answers" />
         </TileGrid>
       </section>
