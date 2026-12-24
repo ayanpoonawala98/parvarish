@@ -595,3 +595,24 @@
   color: var(--ink-2);
   background: var(--paper-2);
 }
+
+/* The red-flag block: the one place on a page that should look urgent without
+   shouting. Accent border, soft fill, the list unchanged. */
+.v-urgent {
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  background: var(--accent-soft);
+  padding: 0.8rem 0.9rem;
+}
+
+.v-urgent ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.v-urgent li {
+  margin-bottom: 0.35rem;
+}

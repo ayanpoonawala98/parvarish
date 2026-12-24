@@ -71,7 +71,7 @@ export default function MilestonesPage() {
           Turant dikhao
           <span className="v-h2en">Get help now, not at the next visit</span>
         </h2>
-        <div className="redflags">
+        <div className="v-urgent">
           <ul>
             <li>Losing a skill your child already had, at any age.</li>
             <li>No response to sound, or no interest in faces.</li>
