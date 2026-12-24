@@ -33,7 +33,11 @@ function fitOne(el: HTMLElement) {
   if (el.scrollHeight <= el.clientHeight + 1) return;
 
   const withCut = (n: number) => {
-    let words = full.slice(0, n).trimEnd().replace(/[,;:.]+$/, '').split(' ');
+    // A cut that lands inside a word drops that partial word, so the line never
+    // ends on a letter or two.
+    const insideWord = n < full.length && !/\s/.test(full[n]);
+    const words = full.slice(0, n).trimEnd().replace(/[,;:.]+$/, '').split(' ');
+    if (insideWord && words.length > 1) words.pop();
     while (words.length > 1 && DANGLING.has(words[words.length - 1].toLowerCase())) words.pop();
     return `${words.join(' ')} …`;
   };
