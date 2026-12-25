@@ -9,7 +9,6 @@ import { allQuestions } from '../../content/questions';
 import { featureSummary } from '../../content/features';
 import { Art, type ArtName } from '../../components/art';
 import { VGroup, type VEntry } from '../../components/visual/VGroup';
-import { teaser } from '../../components/visual/labels';
 import '../../components/visual.css';
 
 export const metadata = {
@@ -63,28 +62,32 @@ const sourceTiles: { name: string; hi: string; en: string; role: string; art: Ar
   },
 ];
 
-const labelTiles: { hi: string; en: string; body: string; art: ArtName }[] = [
+const labelTiles: { hi: string; en: string; gist: string; body: string; art: ArtName }[] = [
   {
     hi: 'Koi label nahi',
-    en: 'No label: a cited source',
+    en: 'No label',
+    gist: 'Srot usi page par diya hai',
     body: 'The claim comes from a cited source on that page.',
     art: 'book',
   },
   {
     hi: 'Hamara faisla',
     en: 'Judgement call',
+    gist: 'Jahan koi srot tay nahi karta',
     body: 'Our recommendation, where no source we could verify settles the question. The box says so on the page.',
     art: 'question',
   },
   {
-    hi: 'Sourced / hamara',
+    hi: 'Sourced ya hamara',
     en: 'Sourced or our judgement',
+    gist: 'Screen time ke niyam',
     body: 'On the screen time rules: which of the household rules come straight from the IAP guideline and which are ours.',
     art: 'star',
   },
   {
     hi: 'Daam, ek tareekh par',
     en: 'Price checked on a date',
+    gist: 'Us din ka catalogue daam',
     body: 'The price was read from the seller\u2019s catalogue on that day. Prices change; check before buying.',
     art: 'pencil',
   },
@@ -110,7 +113,6 @@ export default function AboutPage() {
           <strong>{s.hi}</strong>
           <span className="v-en">{s.en}</span>
         </span>
-        <span className="v-line">{teaser(s.role)}</span>
       </>
     ),
     body: (
@@ -136,7 +138,7 @@ export default function AboutPage() {
           <strong>{l.hi}</strong>
           <span className="v-en">{l.en}</span>
         </span>
-        <span className="v-line">{teaser(l.body)}</span>
+        <span className="v-line">{l.gist}</span>
       </>
     ),
     body: (
