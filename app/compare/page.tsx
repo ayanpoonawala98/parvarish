@@ -1,5 +1,14 @@
+// The competitive study as tiles: one per site studied, opening into what it
+// does well, where it fails a parent, and what this site does instead. The
+// retailer block does the same for how sellers label products by age.
+
+import Link from 'next/link';
 import { competitors, productMapping } from '../../content/compare';
 import { SourceRefs } from '../../components/SourceRefs';
+import { Art, type ArtName } from '../../components/art';
+import { VGroup, type VEntry } from '../../components/visual/VGroup';
+import { teaser } from '../../components/visual/labels';
+import '../../components/visual.css';
 
 export const metadata = {
   title: 'How this compares to other parenting sites',
@@ -7,83 +16,182 @@ export const metadata = {
     'What FirstCry Parenting, Parentune, MomJunction, UNICEF, ZERO TO THREE, Pathways, NHS Start for Life, Kinedu and BabySparks each do well, where they fail a parent, and what this site does differently.',
 };
 
+const kindOf: Record<string, { en: string; art: ArtName }> = {
+  'firstcry-parenting': { en: "Indian retailer's content site", art: 'child' },
+  parentune: { en: 'Indian community site', art: 'question' },
+  momjunction: { en: 'Indian article site', art: 'book' },
+  'unicef-india': { en: 'International organisation', art: 'shield' },
+  'zero-to-three': { en: 'International organisation', art: 'shield' },
+  pathways: { en: 'International organisation', art: 'shield' },
+  'nhs-start-for-life': { en: 'National health service', art: 'shield' },
+  kinedu: { en: 'Subscription app', art: 'phone' },
+  babysparks: { en: 'Subscription app', art: 'phone' },
+};
+
 export default function ComparePage() {
-  return (
-    <div className="wrap">
-      <section className="hero">
-        <h1>How this compares</h1>
-        <p className="lead">
-          Nine sites were studied before this one was built: four Indian, three international
-          organisations, and two subscription apps. What each does well is copied where it works. What
-          each does badly is the reason this site exists.
-        </p>
-      </section>
-
-      {competitors.map((c) => (
-        <section className="mt3" key={c.id}>
-          <div className="card">
-            <h2>
-              {c.name}{' '}
-              <a className="small" href={c.url} target="_blank" rel="noopener noreferrer">
-                visit
-              </a>
-            </h2>
-            <p>{c.what}</p>
-            <div className="grid two">
-              <div>
-                <h4>What works</h4>
-                <ul className="tick">
+  const siteEntries: VEntry[] = competitors.map((c) => {
+    const kind = kindOf[c.id] ?? { en: 'Parenting site', art: 'star' as ArtName };
+    return {
+      key: c.id,
+      face: (
+        <>
+          <span className="v-art">
+            <Art name={kind.art} size={28} />
+          </span>
+          <span className="v-label">
+            <strong>{c.name}</strong>
+            <span className="v-en">{kind.en}</span>
+          </span>
+          <span className="v-line">{teaser(c.what)}</span>
+        </>
+      ),
+      body: (
+        <>
+          <dl className="v-rows">
+            <div className="v-row">
+              <dt>Kya hai</dt>
+              <dd>{c.what}</dd>
+            </div>
+            <div className="v-row">
+              <dt>Kaam karta hai</dt>
+              <dd>
+                <ul className="v-marks v-marks-yes" style={{ margin: 0 }}>
                   {c.works.map((w) => (
-                    <li key={w}>{w}</li>
+                    <li key={w}>
+                      <span className="m" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span>{w}</span>
+                    </li>
                   ))}
                 </ul>
-              </div>
-              <div>
-                <h4>Where it fails a parent</h4>
-                <ul className="clean">
+              </dd>
+            </div>
+            <div className="v-row">
+              <dt>Dikkat</dt>
+              <dd>
+                <ul className="v-marks v-marks-no" style={{ margin: 0 }}>
                   {c.fails.map((w) => (
-                    <li key={w}>{w}</li>
+                    <li key={w}>
+                      <span className="m" aria-hidden="true">
+                        ✕
+                      </span>
+                      <span>{w}</span>
+                    </li>
                   ))}
                 </ul>
-              </div>
+              </dd>
             </div>
-            <p className="mb0">
-              <strong>What we do instead:</strong> {c.weDo}
-            </p>
-          </div>
-        </section>
-      ))}
+            <div className="v-row">
+              <dt>Hum kya karte hain</dt>
+              <dd>{c.weDo}</dd>
+            </div>
+          </dl>
+          <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem' }}>
+            <a href={c.url} target="_blank" rel="noopener noreferrer">
+              Visit {c.name}
+            </a>
+          </p>
+          <SourceRefs ids={c.sources} heading="Sources" collapsed />
+        </>
+      ),
+    };
+  });
 
-      <section className="mt3">
-        <h2>How Indian retailers map products to age</h2>
-        <p className="muted">
-          The product advice on this site was checked against how these sellers label their own
-          catalogues, and where the age mapping is sound and where it is marketing.
+  const retailerEntries: VEntry[] = productMapping.map((p) => ({
+    key: p.retailer,
+    face: (
+      <>
+        <span className="v-art">
+          <Art name="blocks" size={28} />
+        </span>
+        <span className="v-label">
+          <strong>{p.retailer}</strong>
+          <span className="v-en">How it labels age</span>
+        </span>
+        <span className="v-line">{teaser(p.mapping)}</span>
+      </>
+    ),
+    body: (
+      <>
+        <dl className="v-rows">
+          <div className="v-row">
+            <dt>Kaise</dt>
+            <dd>{p.mapping}</dd>
+          </div>
+          <div className="v-row">
+            <dt>Sahi kahan</dt>
+            <dd>{p.sound}</dd>
+          </div>
+          <div className="v-row">
+            <dt>Marketing</dt>
+            <dd>{p.marketing}</dd>
+          </div>
+        </dl>
+        <p style={{ margin: '0.5rem 0 0', fontSize: '0.85rem' }}>
+          <a href={p.url} target="_blank" rel="noopener noreferrer">
+            Visit {p.retailer}
+          </a>
         </p>
-        <div className="grid two">
-          {productMapping.map((p) => (
-            <div className="card" key={p.retailer}>
-              <h3>
-                {p.retailer}{' '}
-                <a className="small" href={p.url} target="_blank" rel="noopener noreferrer">
-                  visit
-                </a>
-              </h3>
-              <p className="small">
-                <strong>How it maps age:</strong> {p.mapping}
-              </p>
-              <p className="small">
-                <strong>Where it is sound:</strong> {p.sound}
-              </p>
-              <p className="small mb0">
-                <strong>Where it is marketing:</strong> {p.marketing}
-              </p>
-            </div>
-          ))}
-        </div>
+        <SourceRefs ids={p.sources} heading="Sources" collapsed />
+      </>
+    ),
+  }));
+
+  return (
+    <div className="wrap visual">
+      <header className="v-head">
+        <span className="v-head-art" aria-hidden="true">
+          <Art name="star" size={52} />
+        </span>
+        <h1>Tulna</h1>
+        <p className="v-sub">
+          {competitors.length} sites were studied before this one was built: four Indian, three
+          international organisations, and two subscription apps. What each does well is copied where it
+          works. What each does badly is the reason this site exists.
+        </p>
+      </header>
+
+      <section className="v-block">
+        <h2>
+          Kya-kya dekha
+          <span className="v-h2en">Every site studied, and what we took from it</span>
+        </h2>
+        <VGroup entries={siteEntries} />
       </section>
 
-      <SourceRefs ids={['firstcry-parenting', 'parentune', 'momjunction', 'unicef-india-ecd', 'ztt-resources', 'pathways', 'nhs-start-for-life', 'kinedu', 'babysparks', 'parentshala']} />
+      <section className="v-block">
+        <h2>
+          Retailer ka age label
+          <span className="v-h2en">
+            How Indian retailers map products to age ·{' '}
+            <Link href="/products/">what we recommend instead</Link>
+          </span>
+        </h2>
+        <div className="v-quiet" style={{ marginBottom: '0.8rem' }}>
+          <p style={{ margin: 0 }}>
+            The product advice on this site was checked against how these sellers label their own
+            catalogues: where the age mapping is sound, and where it is marketing.
+          </p>
+        </div>
+        <VGroup entries={retailerEntries} />
+      </section>
+
+      <SourceRefs
+        ids={[
+          'firstcry-parenting',
+          'parentune',
+          'momjunction',
+          'unicef-india-ecd',
+          'ztt-resources',
+          'pathways',
+          'nhs-start-for-life',
+          'kinedu',
+          'babysparks',
+          'parentshala',
+        ]}
+        collapsed
+      />
     </div>
   );
 }
