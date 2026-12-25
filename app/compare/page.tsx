@@ -42,7 +42,7 @@ export default function ComparePage() {
             <strong>{c.name}</strong>
             <span className="v-en">{kind.en}</span>
           </span>
-          <span className="v-line">{teaser(c.what)}</span>
+          <span className="v-line">{teaser(c.weDo)}</span>
         </>
       ),
       body: (
