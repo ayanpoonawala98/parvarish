@@ -53,7 +53,6 @@ export default function FeaturesPage() {
               </span>
               <span className="v-label">
                 <strong>{f.name}</strong>
-                <span className="v-en">{group}</span>
               </span>
             </>
           ),

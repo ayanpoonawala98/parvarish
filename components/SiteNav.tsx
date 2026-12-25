@@ -27,7 +27,7 @@ const hiLabels: Record<string, string> = {
   'Screen time': 'स्क्रीन समय',
   Sleep: 'नींद',
   'Home safety': 'घर की सुरक्षा',
-  '100 features': '100 फ़ीचर',
+  Features: 'फ़ीचर',
   'Sold but not supported': 'बिकता है, सही नहीं',
   'Learning, honestly': 'सीखना, सच के साथ',
   'How this compares': 'तुलना',
@@ -95,7 +95,7 @@ const menuGroups: { label: string; items: { href: string; label: string }[] }[] 
     label: 'Reference',
     items: [
       { href: '/evidence/', label: 'Sold but not supported' },
-      { href: '/features/', label: '100 features' },
+      { href: '/features/', label: 'Features' },
       { href: '/compare/', label: 'How this compares' },
       { href: '/about/', label: 'How this works' },
       { href: '/sources/', label: 'Sources' },
