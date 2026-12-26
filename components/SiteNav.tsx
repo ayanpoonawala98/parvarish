@@ -33,6 +33,7 @@ const hiLabels: Record<string, string> = {
   'How this compares': 'तुलना',
   'How this works': 'यह कैसे काम करता है',
   Sources: 'स्रोत',
+  Privacy: 'निजता',
   'Physical games': 'शारीरिक खेल',
   Lessons: 'पाठ',
   More: 'और',
@@ -99,6 +100,7 @@ const menuGroups: { label: string; items: { href: string; label: string }[] }[] 
       { href: '/compare/', label: 'How this compares' },
       { href: '/about/', label: 'How this works' },
       { href: '/sources/', label: 'Sources' },
+      { href: '/privacy/', label: 'Privacy' },
     ],
   },
 ];
