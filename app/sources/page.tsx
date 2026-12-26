@@ -76,7 +76,7 @@ export default function SourcesPage() {
               </span>
               <span className="v-label">
                 <strong>{shortOrg(s.org)}</strong>
-                <span className="v-en">{cleanYear(s.year)}</span>
+                <span className="v-en">{s.usedFor[0] ?? cleanYear(s.year)}</span>
               </span>
               <span className="v-line">{teaser(s.covers)}</span>
             </>
@@ -89,7 +89,8 @@ export default function SourcesPage() {
               <p style={{ margin: '0 0 0.4rem', fontSize: '0.85rem' }}>
                 <a href={s.url} target="_blank" rel="noopener noreferrer">
                   {s.title}
-                </a>
+                </a>{' '}
+                <span className="muted">({cleanYear(s.year)})</span>
               </p>
               <ul className="v-list" style={{ margin: 0 }}>
                 {s.usedFor.map((u) => (
