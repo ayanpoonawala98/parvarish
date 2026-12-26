@@ -6,6 +6,8 @@ import { bands } from '@/content/bands';
 import { concerns } from '@/content/questions';
 import type { BandId, QA } from '@/content/types';
 import { Art, type ArtName } from './art';
+import { bandShort, teaser } from './visual/labels';
+import './visual.css';
 import './tiles.css';
 
 const bandArt: Record<string, ArtName> = {
@@ -149,15 +151,26 @@ export function QuestionsBrowser({ questions }: { questions: QA[] }) {
           const list = filtered.filter((q) => q.bands.includes(b.id));
           if (!list.length) return null;
           return (
-            <section className="mt3" key={b.id} id={b.id}>
-              <h2>{b.label}</h2>
-              <ul className="clean">
+            <section className="v-block" key={b.id} id={b.id}>
+              <h2>
+                {bandShort(b.label)}
+                <span className="v-h2en">
+                  {b.label} · {list.length} {list.length === 1 ? 'answer' : 'answers'}
+                </span>
+              </h2>
+              <div className="q-grid">
                 {list.map((q) => (
-                  <li key={q.slug}>
-                    <Link href={`/questions/${q.slug}/`}>{q.question}</Link>
-                  </li>
+                  <Link className="q-card" href={`/questions/${q.slug}/`} key={q.slug}>
+                    <span className="q-art" aria-hidden="true">
+                      <Art name={bandArt[b.id] ?? 'child'} size={24} />
+                    </span>
+                    <span className="q-body">
+                      <strong>{q.question}</strong>
+                      <span className="q-short">{teaser(q.short)}</span>
+                    </span>
+                  </Link>
                 ))}
-              </ul>
+              </div>
             </section>
           );
         })}
