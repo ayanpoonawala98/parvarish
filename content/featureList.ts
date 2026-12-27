@@ -20,6 +20,7 @@ const hand: Omit<FeatureItem, 'n'>[] = [
   { group: 'Start here', name: 'Age bands from 0 months to 10 years', note: 'Six bands, each a page of its own.', href: '/ages/0-12m/' },
   { group: 'Start here', name: 'Four tracks on every age page', note: 'Development, activities, games and skills on one screen.', href: '/ages/2-4y/' },
   { group: 'Start here', name: 'Whole-site search', note: 'Question, short answer, keywords and concern labels all searched in the browser.', href: '/ask/' },
+  { group: 'Start here', name: 'Vaccination schedule, IAP 2025', note: 'Every age from birth to 18 years, one row per age, with the conditions that matter and the source.', href: '/vaccines/' },
   { group: 'Start here', name: 'AI box, grounded in this site', note: 'Bring your own key. Answers only from these pages, with the source shown, and says so when the site does not cover it.', href: '/ask/' },
 
   { group: 'Development and mind', name: 'What is forming at each age', note: 'The developmental work of the band, in plain language, with sources.', href: '/mind/' },
