@@ -120,7 +120,7 @@ const rooms: {
   {
     id: 'living',
     room: 'Living room and toys',
-    hi: 'Drawing room aur khilone',
+    hi: 'Khilone aur TV',
     art: 'blocks',
     line: 'Furniture that can tip over is fixed to the wall.',
     rows: [
