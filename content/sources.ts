@@ -234,6 +234,16 @@ export const baseSources: Source[] = [
     usedFor: ['First aid: a cut that bleeds a lot'],
   },
   {
+    id: 'nhs-baby-weight',
+    org: 'NHS (UK)',
+    title: "Your baby's weight and height",
+    url: 'https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/',
+    year: 'current',
+    kind: 'health-education',
+    covers: 'What the centile lines mean, why boys and girls have separate charts, how often a baby should be weighed, the birthweight regain rule, and how illness affects weight gain.',
+    usedFor: ['Reading a growth chart'],
+  },
+  {
     id: 'nhs-teething',
     org: 'NHS (UK)',
     title: 'Tips for helping your teething baby',

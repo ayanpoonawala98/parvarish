@@ -34,6 +34,7 @@ export default function HomePage() {
           <Tile href="/milestones/" art="shoe" label="Milestones" />
           <Tile href="/vaccines/" art="shield" label="Vaccines" />
           <Tile href="/first-aid/" art="hand" label="First aid" />
+          <Tile href="/growth/" art="child" label="Growth" />
           <Tile href="/questions/" art="question" label="Answers" />
         </TileGrid>
       </section>
