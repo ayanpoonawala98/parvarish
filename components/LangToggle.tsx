@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import { LANG_KEY, type Lang } from '../lib/i18n';
 
 /**
- * The menu language control. It says what it does: it switches the menu labels
- * to Hindi. The pages themselves are English, so the document language stays
- * en and the Hindi labels are marked lang="hi" where they are rendered.
+ * The menu language control. It says what it does: it switches the menu labels,
+ * and nothing else. The pages keep their own bilingual heading - a Hindi H1 over
+ * an English line - whichever way the menu is set, so the document language
+ * stays en and only the menu labels carry lang="hi".
  */
 export function LangToggle() {
   const [lang, setLang] = useState<Lang>('en');
