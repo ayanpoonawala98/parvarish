@@ -53,7 +53,7 @@ function fitOne(el: HTMLElement) {
   el.textContent = withCut(lo);
 }
 
-function fitLines(root: HTMLElement | null) {
+export function fitLines(root: HTMLElement | null) {
   if (!root) return;
   root.querySelectorAll<HTMLElement>('.v-line').forEach(fitOne);
 }

@@ -18,6 +18,7 @@ import { bandDevelopment, dailyInputs, inputKeys, inputLabels } from '../../cont
 import { SourceRefs } from '../SourceRefs';
 import { SearchPanel } from '../SearchPanel';
 import { Art, type ArtName } from '../art';
+import { FitBox } from './FitBox';
 import { VGroup, type VEntry } from './VGroup';
 import { firstSentence, teaser } from './labels';
 import '../visual.css';
@@ -453,7 +454,7 @@ export function BandView({ bandId }: { bandId: string }) {
 
       <section className="v-block" id="games">
         <H2 hi="Khel" en="Games to play" />
-        <div className="v-grid">
+        <FitBox className="v-grid">
           {playable.map((g) => (
             <Link key={g.id} href={`/play/${g.id}/`} className="v-link">
               <span className="v-art">
@@ -480,7 +481,7 @@ export function BandView({ bandId }: { bandId: string }) {
               <span className="v-line">{teaser(g.develops)}</span>
             </Link>
           ))}
-        </div>
+        </FitBox>
         {playable.length === 0 ? (
           <p className="small muted" style={{ marginTop: '0.7rem' }}>
             No screen games for this age: the guidance this site cites does not support screens below 2,
