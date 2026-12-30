@@ -327,6 +327,10 @@ export function BandView({ bandId }: { bandId: string }) {
 
   return (
     <div className="wrap visual">
+      {/* The static cards on this page (reading, milestones, screen) are not
+          VGroup openers, so nothing else measures their lines. One fitter over
+          the whole page covers them and is harmless for the tiles. */}
+      <FitBox>
       <nav className="v-rail no-print" aria-label="Age">
         {bandIds.map((id) => {
           const bb = bandById(id)!;
@@ -611,6 +615,7 @@ export function BandView({ bandId }: { bandId: string }) {
         {prev ? <Link href={`/ages/${prev.id}/`}>← {prev.label}</Link> : <span />}
         {next ? <Link href={`/ages/${next.id}/`}>{next.label} →</Link> : <span />}
       </nav>
+      </FitBox>
     </div>
   );
 }
