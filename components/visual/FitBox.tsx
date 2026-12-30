@@ -17,10 +17,32 @@ export function FitBox({ children, className = '' }: { children: ReactNode; clas
   }, [children]);
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => fitLines(el));
+    if (!el) return;
+    let alive = true;
+    // The first pass can run before the web font has settled, which makes every
+    // line wider than the box it was measured in. Fit again once the fonts are
+    // ready, and once more a moment later for the cases the font API does not
+    // report, so a line is never left clipped by a measurement taken too early.
+    const again = () => {
+      if (alive) fitLines(el);
+    };
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(again).catch(() => {});
+    }
+    const t = window.setTimeout(again, 600);
+    if (typeof ResizeObserver === 'undefined') {
+      return () => {
+        alive = false;
+        window.clearTimeout(t);
+      };
+    }
+    const ro = new ResizeObserver(again);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      alive = false;
+      window.clearTimeout(t);
+      ro.disconnect();
+    };
   }, []);
   return (
     <div className={className} ref={ref}>
