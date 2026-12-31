@@ -71,10 +71,35 @@ export default function AskPage() {
         </p>
       </section>
 
-      <p className="small muted">
-        Looking for development instead of questions? Start at <Link href="/mind/">Mind</Link> or{' '}
-        <Link href="/today/">Today</Link>.
-      </p>
+      <section className="v-block">
+        <h2>
+          Kahin aur dekho
+          <span className="v-h2en">Development instead of questions</span>
+        </h2>
+        <div className="v-quiet">
+          <p style={{ margin: 0 }}>
+            Start at <Link href="/mind/">Mind</Link> for what is forming at each age, or{' '}
+            <Link href="/today/">Today</Link> for one thing to do with the child in front of you.
+          </p>
+        </div>
+      </section>
+
+      <section className="v-block">
+        <h2>
+          Yeh page kya nahi hai
+          <span className="v-h2en">What this page is not</span>
+        </h2>
+        <div className="v-quiet">
+          <p style={{ margin: 0 }}>
+            It is not a doctor and not a search engine. Search looks only at the answers written on this
+            site, so a question this site has not covered comes back empty rather than answered from
+            somewhere else. The AI box runs on a key you supply and is told to answer only from these
+            pages, but a language model can still be wrong, and when it is, the source line under its
+            answer is what you should check. Nothing here can see your child, and nothing here replaces
+            the person who can.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

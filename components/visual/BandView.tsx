@@ -589,7 +589,7 @@ export function BandView({ bandId }: { bandId: string }) {
               <strong>Screen</strong>
               <span className="v-en">IAP limit for this age</span>
             </span>
-            <span className="v-line">{teaser(screen)}</span>
+            <span className="v-line">{teaser(screen, 64)}</span>
           </div>
           <details className="v-more" style={{ marginTop: '0.5rem' }}>
             <summary>Pura padho</summary>
