@@ -94,6 +94,7 @@ const menuGroups: { label: string; items: { href: string; label: string }[] }[] 
       { href: '/vaccines/', label: 'Vaccines' },
       { href: '/first-aid/', label: 'First aid' },
       { href: '/growth/', label: 'Growth' },
+      { href: '/first-foods/', label: 'First foods' },
       { href: '/home-safety/', label: 'Home safety' },
       { href: '/products/', label: 'Products' },
     ],

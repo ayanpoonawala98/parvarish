@@ -606,6 +606,39 @@ export const baseSources: Source[] = [
     covers: 'An Indian parenting service selling classes and bonding activities for parents, rather than reference content.',
     usedFor: ['Competitive study'],
   },
+  {
+    id: 'nhs-weaning',
+    org: 'NHS',
+    title: 'Weaning: introducing solid foods',
+    url: 'https://www.nhs.uk/start-for-life/baby/weaning/',
+    year: '2026',
+    kind: 'clinical-guideline',
+    covers:
+      'When to start solid foods (around 6 months), that a varied diet is introduced alongside breast milk or first infant formula, and how to start safely.',
+    usedFor: ['First foods page: when to start'],
+  },
+  {
+    id: 'nhs-foods-avoid',
+    org: 'NHS',
+    title: 'Foods to avoid giving babies and young children',
+    url: 'https://www.nhs.uk/conditions/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/',
+    year: '2026',
+    kind: 'clinical-guideline',
+    covers:
+      'Salt, sugar and sweeteners, honey (no botulism risk before 1 year), whole nuts under 5, and mould-ripened or unpasteurised cheese, with the reason for each.',
+    usedFor: ['First foods page: what not to give'],
+  },
+  {
+    id: 'nhs-drinks-cups',
+    org: 'NHS',
+    title: 'Drinks and cups for babies and young children',
+    url: 'https://www.nhs.uk/conditions/baby/weaning-and-feeding/drinks-and-cups-for-babies-and-young-children/',
+    year: '2026',
+    kind: 'clinical-guideline',
+    covers:
+      'Continuing breast milk or first infant formula to at least 1 year, how milk intake falls as solids rise, open cups from around 6 months, and what may go in a bottle.',
+    usedFor: ['First foods page: milk and cups'],
+  },
 ];
 
 export const sources: Source[] = [
@@ -652,4 +685,5 @@ export const sourceGaps: { topic: string; whatIsMissing: string }[] = [
     whatIsMissing:
       'No paediatric body source was found that supports specific home remedies beyond standard care, so this site does not recommend any.',
   },
+
 ];
