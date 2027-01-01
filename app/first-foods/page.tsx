@@ -52,7 +52,7 @@ const rules: {
   },
   {
     id: 'nuts',
-    hi: 'Nuts',
+    hi: 'Mevae',
     en: 'Nuts and peanuts',
     art: 'dice',
     line: 'Nuts are crushed, ground or spread, never whole, until five.',
@@ -67,7 +67,7 @@ const rules: {
   {
     id: 'cheese',
     hi: 'Cheese',
-    en: 'Cheese',
+    en: 'Which cheese is safe',
     art: 'blocks',
     line: 'Pasteurised full-fat cheese is fine; soft mould-ripened cheese is not.',
     rows: [
