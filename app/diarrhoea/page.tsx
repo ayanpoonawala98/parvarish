@@ -41,7 +41,7 @@ const tiles: {
   {
     id: 'zinc',
     hi: 'Zinc',
-    en: 'Zinc, for 10 to 14 days',
+    en: 'The 10 to 14 day course',
     art: 'star',
     line: 'Zinc runs 10 to 14 days, not just until the stools stop.',
     rows: [
