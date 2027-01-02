@@ -639,6 +639,18 @@ export const baseSources: Source[] = [
       'Continuing breast milk or first infant formula to at least 1 year, how milk intake falls as solids rise, open cups from around 6 months, and what may go in a bottle.',
     usedFor: ['First foods page: milk and cups'],
   },
+  {
+    id: 'who-diarrhoea',
+    org: 'World Health Organization',
+    title: 'Diarrhoeal disease',
+    url: 'https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease',
+    year: '2024',
+    kind: 'clinical-guideline',
+    covers:
+      'Definition of diarrhoea, that it is treatable with oral rehydration solution, that a 10-14 day course of dispersible zinc shortens it, and the three clinical types.',
+    usedFor: ['Diarrhoea page: ORS and zinc'],
+  },
+
 ];
 
 export const sources: Source[] = [
