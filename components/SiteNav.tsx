@@ -96,6 +96,7 @@ const menuGroups: { label: string; items: { href: string; label: string }[] }[] 
       { href: '/growth/', label: 'Growth' },
       { href: '/first-foods/', label: 'First foods' },
       { href: '/diarrhoea/', label: 'Loose motions' },
+      { href: '/fever/', label: 'Fever' },
       { href: '/home-safety/', label: 'Home safety' },
       { href: '/products/', label: 'Products' },
     ],
